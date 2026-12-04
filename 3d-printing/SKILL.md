@@ -1,5 +1,6 @@
 ---
 name: 3d-printing
+license: MIT
 description: "Use when designing, modelling or changing a 3D-printable object as code, such as parametric boxes, lids, enclosures, multi-colour (AMS) relief art, character or name plates, decorative or wrought-iron style surrounds modelled from a reference image, Blender-scripted print parts, or magnet and insert pockets that need a print pause, or parts built around springs or other hardware on hand. Also use for a print report (what came out, flaws seen on the part: record it, step 7) and for a redesign after a print (lid falls in, ledge curled, overhang strands, art looks wrong). Also use before showing the user any render or model of a design drawn from a reference image or character art, and whenever they ask to critique, audit or review a print design against its reference or say it still doesn't look like the reference (the critique, step 5). Use alongside bambu-studio-ai, which finds, slices, opens and monitors prints."
 ---
 
@@ -85,9 +86,10 @@ step ends when its criterion is met, and the criterion is what the hand-over rep
 
 7. **After the print, close the loop.** A print report asks for this record, so redesign only when
    the user asks. Ask what they saw on the part and record it in `validation/printed.md`. A defect
-   seen on a print becomes a build-failing check with a known-bad test (verification.md, "Printed
-   results"), so the next design cannot ship it; a fit or material result goes in print-geometry.md,
-   "Fits".
+   seen on a print becomes a build-failing check, so the next version cannot ship it: in the
+   design's own source when it belongs to that design. When another design could repeat it, or the
+   print gave a fit or material result, offer to add it to the skill (verification.md, "Printed
+   results") and do so when the user agrees, since that changes their installed copy.
 
 ## Versions and files
 

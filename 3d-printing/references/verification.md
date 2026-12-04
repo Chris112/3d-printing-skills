@@ -76,9 +76,12 @@ Coffin round 3 passed the colour rim), a check cannot.
 | seams and flaps inside one colour, seen in Bambu Studio before printing (Christmas Santa, 5 Nov 2026) | none: the reviewers' close-ups (critique.md, "Severity") | none |
 | towels and flannels "only just fit": the hook grew from the original's 15 mm to 25 mm wide, and round U bends narrowed the bottom of each J throat (Shower Hooks v1, 16 Oct 2026) | `openings.py` against the reference product | `test_openings.py` |
 
-When a printed defect has no row here, add the check and its test before the next design, and
-record the lesson once: in colour-relief-pipeline.md, "Symptoms", for relief art, otherwise in
-SKILL.md's Common mistakes. A fit or material result goes in print-geometry.md, "Fits".
+When a printed defect has no row here, it gets a check before that design's next version. A defect
+of this one design goes in its own `source/verify_<thing>.py`. A defect another design could repeat
+belongs in the skill: a checker with a known-bad test, a row here, and the lesson once
+(colour-relief-pipeline.md, "Symptoms", for relief art, otherwise SKILL.md's Common mistakes); a
+fit or material result goes in print-geometry.md, "Fits". Those change the user's installed copy of
+the skill, which an update replaces: offer the change, and make it when the user agrees.
 
 ## Relief surfaces and colour-region extrusions
 

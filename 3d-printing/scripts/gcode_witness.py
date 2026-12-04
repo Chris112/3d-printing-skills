@@ -12,6 +12,7 @@ for a colour that sits on a backing on purpose.
 Prime tower (more than one filament printed): the project requests it, the G-code has tower
 blocks, the tower lies inside --tower-area (H2C multi-colour area by default) and clears the
 part by --tower-gap mm. Exit 1 on any failure. Arcs (G2/G3) are sampled every 0.05 mm.
+Only the first plate's G-code is read: keep the witnessed piece on plate 1.
 """
 import argparse
 import json
@@ -28,7 +29,7 @@ NUMBER = r'-?(?:\d+(?:\.\d*)?|\.\d+)'
 def read(file):
     with zipfile.ZipFile(file) as z:
         settings = json.loads(z.read('Metadata/project_settings.config'))
-        names = [n for n in z.namelist() if n.endswith('.gcode')]
+        names = sorted(n for n in z.namelist() if n.endswith('.gcode'))
         if not names:
             raise SystemExit(f'{file}: no G-code (re-saved without slicing?); slice it first')
         return settings, z.read(names[0]).decode(errors='replace')

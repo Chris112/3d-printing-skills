@@ -20,13 +20,13 @@ known-bad case when you fix a checker.
 
 | Script | Does |
 |---|---|
-| rebuild.py | build → verify_intent → relief_checks → surface_health → slice → precision → all three again on the slice → gcode_witness [→ facets] → handover.json, one PASS/FAIL line per step |
+| rebuild.py | build → plate_check → verify_intent → relief_checks → surface_health → slice → precision → the last three again on the slice → gcode_witness [→ facets] → handover.json, one PASS/FAIL line per step; the hand-over is refused for an export or slice its checks did not run on |
 | verify_intent.py | the design's `contract.json` on an actual 3MF: opening and flange at every layer (when the contract has them), columns on the bed, tower requested, heights and colours vs reference art |
 | relief_checks.py | grooves round an element's low edge, colour islands, hairline gaps and a colour flush on a neighbour's flat top (`--allow-flush A:B` for a deliberate inlay), on the file; names the Painter step each sits in |
-| slice_project.py | slice a project keeping its embedded settings and pauses; keeps logs; fails on a multi-colour slice without a tower |
+| slice_project.py | slice a project keeping its embedded settings and pauses; keeps logs; fails when any plate prints more than one filament without a tower; removes an earlier attempt's output first |
 | plate_check.py | the plate setup of any project (the user's saves too): one body per object, each object on its plate's bed |
 | preserve_mesh_precision.py | restore exact coordinates after slicing when indexing, positions (< 0.0001 mm) and G-code are unchanged |
-| gcode_witness.py | the actual G-code at chosen points: one filament from the bed up to its top (no dark under light), tower present, placed and clear; `--first-radius` for narrow strokes |
+| gcode_witness.py | the first plate's actual G-code at chosen points: one filament from the bed up to its top (no dark under light), tower present, placed and clear; `--first-radius` for narrow strokes |
 | surface_health.py | per-part topology, collapsed triangles and sampled ray-crossing folds; unit-extrusion cap check for relief builds (verification.md) |
 | facets.py | runs of flat edges standing in for curves (faceting), at every colour layer's top; advisory, minutes |
 | straight_edges.py | declared straight-run fidelity at several section heights (verification.md) |

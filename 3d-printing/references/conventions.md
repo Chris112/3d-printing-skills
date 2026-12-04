@@ -22,14 +22,15 @@ their profile, `~/.3d-printing/profile.md`; installing tools is in [setup.md](se
 
 - **Versions** follow SKILL.md, "Versions and files". Printed test pieces don't freeze a
   version. Keep printed versions untouched. Park good-but-behind designs in the prints folder's
-  `Archive/`. Failed experiments are deleted (to the system's bin, so they can be recovered),
-  not kept in a `_superseded/` folder.
+  `Archive/`. Ask before deleting a failed experiment; with a yes it goes to the system's bin (so it
+  can be recovered), not into a `_superseded/` folder.
 - **Project notes:** each design's folder has a `README.md` with its layout, decisions and
   gotchas. Read it before touching that project.
 - Put a `PRINT_README.txt` in every deliverable folder covering files, settings,
   pauses, what was verified, and what wasn't physically tested. Its first line is
   `SUPPORTS OFF` for a design built to print without them.
-- Show renders and comparison images as soon as they exist: save the image next to the design
+- Show renders and comparison images as soon as they exist (a design drawn from a reference or
+  character art: as soon as its critique has run, critique.md): save the image next to the design
   and open it in the user's image viewer (`start ""` on Windows, `open` on macOS, `xdg-open` on
   Linux, each followed by the file).
 - The user starts prints. Open the file in Bambu Studio for them; never claim a
