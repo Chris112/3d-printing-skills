@@ -2,7 +2,7 @@
 
     from relief_paint import Painter, dome, ellipse, stroke, spiral, qb, straight, densify, tf, rot
     art = Painter()
-    art.fill('wood', outline, 5.0, radius=3, edge=1.0, mode='union', name='coffin')
+    art.fill('wood', outline, 5.0, radius=3, edge=1.0, mode='union', name='lid')
     art.fill('yellow', CROSS, 5.8, 1.2, 1.0, mode='drape', name='cross')      # lies on the wood
     art.recess('brown', groove, depth=.4, floor=.6, name='grain')             # deliberate engraving
     parts = [(c, slot, solid) for c, solid in art.by_colour().items()]
@@ -12,16 +12,14 @@ Three ways an element can meet what was painted before it, and no other:
              follows it (the merged colour claims only the columns where it stands above the others)
     'drape'  it lies on another's surface: relief_geometry.drape lifts its whole outline at least
              0.2 mm off what it covers, crest unchanged, so there is no groove round its low edge and
-             no flat rim of the neighbour in its colour (Vampire Coffin v2 'cover', 15 Oct 2026)
+             no flat rim of the neighbour in its colour
     'set'    it replaces everything under its footprint (a lining sunk below the wood, a carved face);
              the low domed edge then digs a groove into a taller neighbour, so use it only where the
              step down is the design. relief_checks.grooves flags the groove when it isn't allowed.
-('max' is accepted as the old name of 'union'.)
 
 Every call records a step (name, colour, mode, footprint, top) in Painter.steps; store them in
 build.json so a failing check can name the element it sits in (relief_checks.attribute).
-Values and formulas follow the Halloween v1 hlib.Art profiles so rebuilt designs match the accepted
-v1 art: dome = edge + (height - edge) * quarter-circle(distance in from the edge / radius).
+Dome profile: dome = edge + (height - edge) * quarter-circle(distance in from the edge / radius).
 """
 import math
 
@@ -143,8 +141,6 @@ class Painter:
                            'bounds_xyxy_mm': [round(float(b), 3) for b in foot.bounds()]})
 
     def put(self, colour, foot, solid, mode='set', edge=None, name=None):
-        if mode == 'max':
-            mode = 'union'
         if mode not in ('union', 'drape', 'set'):
             raise ValueError(f'layering mode {mode!r}: use union, drape or set (or recess())')
         if mode == 'drape' and self.layers:

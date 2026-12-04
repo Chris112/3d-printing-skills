@@ -10,15 +10,16 @@ here = Path(__file__).parent.parent
 YELLOW, BLACK = '#FFD21F', '#1C1C1E'
 
 
-def project(path, layers, tower=True):
-    """layers: [(z, slot[, y])] each printing a 10 mm line at y (default 100); plus a tower at y 280."""
+def project(path, layers, tower=True, bed=(330, 320)):
+    """layers: [(z, slot[, y])] each printing a 10 mm line at y (default 100); plus a tower at y 280, on a bed of this size."""
     g = ['M83']
     for z, slot, *y in layers:
         y = y[0] if y else 100
         g += [f'; Z_HEIGHT: {z}', f'T{slot - 1}', '; FEATURE: Outer wall', f'G1 X95 Y{y}', f'G1 X105 Y{y} E0.5']
         if tower:
             g += ['; FEATURE: Prime tower', 'G1 X150 Y280', 'G1 X170 Y280 E0.5']
-    settings = {'filament_colour': [BLACK, YELLOW], 'enable_prime_tower': '1' if tower else '0', 'initial_layer_print_height': '0.2'}
+    settings = {'filament_colour': [BLACK, YELLOW], 'enable_prime_tower': '1' if tower else '0', 'initial_layer_print_height': '0.2',
+                'printable_area': ['0x0', f'{bed[0]}x0', f'{bed[0]}x{bed[1]}', f'0x{bed[1]}']}
     with zipfile.ZipFile(path, 'w') as z:
         z.writestr('Metadata/project_settings.config', json.dumps(settings))
         z.writestr('Metadata/plate_1.gcode', '\n'.join(g) + '\n')
@@ -47,4 +48,10 @@ with tempfile.TemporaryDirectory() as d:
     assert relaxed.returncode == 0, relaxed.stdout + relaxed.stderr
     no_tower = run(d / 'no_tower.3mf', yellow)
     assert no_tower.returncode == 1 and 'FAIL  prime tower' in no_tower.stdout, 'two filaments without a tower must fail\n' + no_tower.stdout
+    # known bad: a tower at y 280 is off a 256 mm bed; it passed while the tower area defaulted to one printer's bed
+    project(d / 'small_bed.3mf', [(z / 10, 2) for z in range(2, 11, 2)] + [(1.2, 1, 120)], bed=(256, 256))
+    off_bed = run(d / 'small_bed.3mf', yellow)
+    assert off_bed.returncode == 1 and 'FAIL  prime tower' in off_bed.stdout, 'a tower outside the project\'s printable area must fail\n' + off_bed.stdout
+    given = run(d / 'small_bed.3mf', yellow, '--tower-area', '0', '330', '0', '320')
+    assert given.returncode == 0, given.stdout + given.stderr
 print('test_gcode_witness OK')

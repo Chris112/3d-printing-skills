@@ -4,9 +4,9 @@ The editable build script is the design. Print files are generated from it, and 
 between (colour allocation, booleans, cleanup, export, slicing) can quietly change the shape.
 Say what must survive, then measure it on the files the user will print.
 
-## What went wrong without this (Haunted House, October 2026)
+## What goes wrong without this
 
-The porch posts were drawn as straight 4.5 mm rods. The v1 generator rasterised the art,
+On one design, porch posts were drawn as straight 4.5 mm rods. Its generator rasterised the art,
 traced each colour, removed thin colour features and handed the leftover pixels to the largest
 colour. The post's edge picked up 0.21 mm teeth spaced like the neighbouring plank lines. The
 roof's charcoal region was triangulated with backward caps, which folded after the height

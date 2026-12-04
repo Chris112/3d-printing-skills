@@ -1,5 +1,5 @@
-"""Known-bad test for the flat-rim 'bleed' checked on the file: Graveyard v2's grass (printed 15 Oct
-2026) was a rod whose colour claimed its whole footprint column on a 3.0 mm flat hill ('max' in the
+"""Known-bad test for the flat-rim 'bleed' checked on the file: a printed grass blade
+was a rod whose colour claimed its whole footprint column on a 3.0 mm flat hill (in the
 design's own painter), so a green strip lay flush on the hill beside every blade. relief_checks.py
 must fail that 3MF without check_parts ever running, and pass the same blade draped."""
 import subprocess, sys, tempfile, zipfile
@@ -12,7 +12,7 @@ from filament_project import union
 hill = m3.Manifold.cube((30, 20, 3.0))
 blade = sweep(np.c_[np.full(81, 15.), np.linspace(6, 14, 81)], 1.2, 1.2, 3.6, edge=1.0)
 column = footprint(blade).extrude(20).translate((0, 0, -1))
-claimed = union([blade, hill ^ column])                     # Graveyard v2 Painter 'max'
+claimed = union([blade, hill ^ column])                     # the design's own painter
 draped = drape(blade, 1.0, hill)
 
 

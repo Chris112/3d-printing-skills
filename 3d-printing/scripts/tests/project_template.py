@@ -18,7 +18,7 @@ def template(path):
            '<triangle v1="0" v2="3" v3="2"/></triangles></mesh></object></resources></model>')
     cfg = ('<?xml version="1.0" encoding="UTF-8"?><config><object id="2"><metadata key="name" value="t"/>'
            '<part id="1" subtype="normal_part"><metadata key="name" value="p"/></part></object>'
-           '<plate><metadata key="plater_id" value="1"/><metadata key="plater_name" value="Haunted House - continuous glow moon"/>'
+           '<plate><metadata key="plater_id" value="1"/><metadata key="plater_name" value="Another project - plate 1"/>'
            '<metadata key="locked" value="false"/><metadata key="filament_maps" value="1 1 1 2 2"/>'
            '<model_instance><metadata key="object_id" value="2"/><metadata key="instance_id" value="0"/></model_instance></plate></config>')
     settings = {'printable_area': ['0x0', '330x0', '330x320', '0x320'], 'wipe_tower_x': ['165'], 'wipe_tower_y': ['250'],

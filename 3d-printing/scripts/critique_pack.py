@@ -179,7 +179,7 @@ def layer_map(parts, g, step):
         # height from the union: where two parts share an edge, neither part's own outline
         # claims the pixels on it, which would read as a hairline gap. Unite the 2D sections, not
         # the 3D parts: a 3D union of parts sharing long coincident walls (grooves engraved in
-        # wood) dropped whole patches of the top layer (Vampire Coffin, 12 mm2 at z 4.9).
+        # wood) dropped whole patches of the top layer (12 mm2 at z 4.9 on one lid).
         union = CrossSection.batch_boolean(sections, OpType.Add)
         top[raster([np.asarray(r) for r in union.to_polygons()], g)] = k + 1
         for pi, section in enumerate(sections):
@@ -411,7 +411,7 @@ def main():
         m = foot & (col == pi)
         thin = m & ~ndimage.binary_opening(m, disk(a.min_feature * g.P / 2))
         add(f'thinner than {a.min_feature} mm', find(thin, 0), colour=name)
-    # a gap narrower than a printed line is closed by the slicer (Bat Moon: a 0.1-0.3 mm slit between
+    # a gap narrower than a printed line is closed by the slicer (a 0.1-0.3 mm slit between
     # frame and flange printed as one joined band), so only gaps from --slicer-closes up are flags
     gaps = ndimage.binary_closing(foot, disk(a.min_gap * g.P / 2)) & ~ndimage.binary_closing(foot, disk(a.slicer_closes * g.P / 2))
     add(f'gap narrower than {a.min_gap} mm', find(gaps, 0))

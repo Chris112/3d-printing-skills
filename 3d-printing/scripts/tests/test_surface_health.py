@@ -42,7 +42,7 @@ with tempfile.TemporaryDirectory() as directory:
     stl = Path(directory)/'box.stl';box.export(stl)
     assert inspect(load_parts(stl)[0][1], axes='xyz')['pass']
 # A collinear cap (every edge long, zero area: no short edge to collapse) bridging a split edge, as booleans leave along
-# straight edges (Christmas house, Nov 2026): repaired by an edge flip, watertight, same volume.
+# straight edges: repaired by an edge flip, watertight, same volume.
 cube = trimesh.creation.box((2, 2, 2)); F = cube.faces.tolist(); V = cube.vertices.tolist()
 fi = next(i for i, f in enumerate(F) for j in range(3) if any(set((f[j], f[(j + 1) % 3])) == set((g[(k + 1) % 3], g[k])) and g is not f
                                                              for g in F for k in range(3)))

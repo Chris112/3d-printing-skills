@@ -21,7 +21,7 @@ for name, polys in [('ring with hole', ring), ('abutting bands', bands), ('keyho
     assert (got == raster(ring, g)).all(), name
 
 # Fit zones come from a flag's own pixels. A frame ring's bounding box covers the opening it surrounds;
-# judged by that box, every flag on the frame failed as fit-critical (Halloween v2 had to patch around it).
+# judged by that box, every flag on the frame failed as fit-critical.
 g = Grid(0, 0, 40, 40, 10)
 frame = raster([box(2, 2, 38, 38), box(8, 8, 32, 32)[::-1]], g)
 opening = np.zeros_like(frame); opening[g.sub((10, 10, 30, 30))] = True

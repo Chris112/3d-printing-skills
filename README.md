@@ -37,8 +37,8 @@ folder, restart your agent and ask: "Set up the 3d-printing skill."
 
 - An agent that runs shell commands and reads images. One with subagents gives the best critique.
 - Python 3.12, Bambu Studio 2.9.2 or later, and Blender for close-up renders. Setup installs them.
-- A Bambu Lab printer. The skill was written on an H2C; setup lists what to adjust for another
-  model.
+- A Bambu Lab printer. Its settings come from a project you save from your own printer. Printed
+  on an H2C so far; other models have not been print-tested.
 
 ## What has been tested
 
@@ -49,13 +49,6 @@ folder, restart your agent and ask: "Set up the 3d-printing skill."
 | macOS | pass in CI | not yet run | not yet run | not yet run |
 
 The script tests run on all three systems on every push (`.github/workflows/tests.yml`).
-
-## Updating from the first version
-
-The earlier version shipped a second skill, `print-critique`, and bash launchers. The critique is
-now part of `3d-printing` (`references/critique.md`), so delete the old `print-critique` folder
-from your skills folder, and run scripts with `python scripts/run.py` instead of
-`bash scripts/run.sh`.
 
 ## Licence
 

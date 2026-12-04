@@ -17,7 +17,7 @@ the hand-over's "not verified" list with the reason.
 |---|---|
 | Every print | mesh health on the file you hand over (`surface_health.py` for a 3MF, `check_mesh.py` for an STL); `plate_check.py` (one object per piece, each on its plate's bed); fits the bed; `PRINT_README.txt` |
 | Functional part that must fit (box, lid, enclosure, mount, grip) | every fit dimension labelled measured / nominal / estimated, with a test piece or a question for each one not measured (print-geometry.md, "Test pieces"); lid fit + magnet alignment and tilt check for a drop-in lid; sealed pockets, pause layer and hollow pocket for magnets; overhangs; `facets.py` where curves show |
-| Multi-colour relief (colour-relief-pipeline.md) | `rebuild.py <design-dir>` passes every step, and close-ups of every face, hand and focal feature show no same-colour seam, lump or wrong-reading shape: `check_parts` in the build (disjoint, one first layer, columns on the bed, no flush rim); `verify_intent.py` (the contract: fit and flange at every layer, tower, reference art) on the export **and** the slice; `relief_checks.py` (no grooves, colour islands or hairline gaps); `surface_health.py` on both; `gcode_witness.py` in every light colour and on the tower; `straight_edges.py` for declared straight runs; `facets.py` with `--facets` (advisory); the critique (critique.md): fidelity critic every round, design review on the first build and after a migration |
+| Multi-colour relief (colour-relief-pipeline.md) | `rebuild.py <design-dir>` passes every step, and close-ups of every face, hand and focal feature show no same-colour seam, lump or wrong-reading shape: `check_parts` in the build (disjoint, one first layer, columns on the bed, no flush rim); `verify_intent.py` (the contract: fit and flange at every layer, tower, reference art) on the export **and** the slice; `relief_checks.py` (no grooves, colour islands or hairline gaps); `surface_health.py` on both; `gcode_witness.py` in every light colour and on the tower; `straight_edges.py` for declared straight runs; `facets.py` with `--facets` (advisory); the critique (critique.md): fidelity critic every round, design review on the first build |
 | Art from a reference, any colours | `compare_reference.py` or the critique pack, `--slots 1.0`, relief close-ups, the critique as above |
 
 | Check | Command or method | Pass |
@@ -59,22 +59,22 @@ The printed part is the only evidence that counts, and the user's observations o
 valuable signal the loop has. After a print, ask what they saw and record it in the design's
 `validation/printed.md`: date, file SHA-256 from `handover.json`, photo filename, what was seen,
 which element, and what fixed it. Every defect seen on a print so far has become a deterministic
-check with a known-bad test, which is the standard: a critic can pass what a print shows (Vampire
-Coffin round 3 passed the colour rim), a check cannot.
+check with a known-bad test, which is the standard: a critic can pass what a print shows (one
+passed a colour rim in round 3), a check cannot.
 
 | Seen on a print | Check | Known-bad test (in `scripts/tests/`) |
 |---|---|---|
-| grooves round every element (Halloween v2, 14 Oct 2026) | `relief_checks.grooves` | `test_relief_checks.py` |
-| a colour "bleeding" as a flat rim on the wood (Vampire Coffin v2, 15 Oct 2026) | `filament_project.flush_tops` via `check_parts` | `test_drape_flush.py` |
-| the same rim on a design built with its own painter, which never calls `check_parts` (Graveyard v2's grass, found by the printed-defect eval, 15 Oct 2026) | `relief_checks.py` runs `flush_tops` on the exported and sliced file | `test_flush_file.py` |
-| hairline cracks between thickened rods (Scrollwork, Oct 2026) | `relief_checks.hairline_gaps`, `compare_reference.py --slots` | `test_relief_checks.py` |
-| teeth on straight posts (Haunted House v1) | `straight_edges.py` | `test_straight_edges.py` |
-| speckled roof patches (Haunted House v1) | `surface_health.py` | `test_surface_health.py` |
-| dark filament under a light colour (Bat Moon) | `gcode_witness.py` | `test_gcode_witness.py` |
+| grooves round every element | `relief_checks.grooves` | `test_relief_checks.py` |
+| a colour "bleeding" as a flat rim on the wood | `filament_project.flush_tops` via `check_parts` | `test_drape_flush.py` |
+| the same rim on a design built with its own painter, which never calls `check_parts` (grass blades on a flat hill) | `relief_checks.py` runs `flush_tops` on the exported and sliced file | `test_flush_file.py` |
+| hairline cracks between thickened rods | `relief_checks.hairline_gaps`, `compare_reference.py --slots` | `test_relief_checks.py` |
+| teeth on straight posts | `straight_edges.py` | `test_straight_edges.py` |
+| speckled roof patches | `surface_health.py` | `test_surface_health.py` |
+| dark filament under a light colour | `gcode_witness.py` | `test_gcode_witness.py` |
 | faceted hearts and circles | `facets.py` | `test_facets.py` |
-| the bat on the coffin's top edge came off (Vampire Coffin v2, 16 Oct 2026) | none yet: named in the hand-over (print-geometry.md, "Elements that meet") | none yet |
-| seams and flaps inside one colour, seen in Bambu Studio before printing (Christmas Santa, 5 Nov 2026) | none: the reviewers' close-ups (critique.md, "Severity") | none |
-| towels and flannels "only just fit": the hook grew from the original's 15 mm to 25 mm wide, and round U bends narrowed the bottom of each J throat (Shower Hooks v1, 16 Oct 2026) | `openings.py` against the reference product | `test_openings.py` |
+| a figure on a lid's top edge came off | none yet: named in the hand-over (print-geometry.md, "Elements that meet") | none yet |
+| seams and flaps inside one colour, seen in Bambu Studio before printing | none: the reviewers' close-ups (critique.md, "Severity") | none |
+| towels and flannels "only just fit": the hook grew from the original's 15 mm to 25 mm wide, and round U bends narrowed the bottom of each J throat | `openings.py` against the reference product | `test_openings.py` |
 
 When a printed defect has no row here, it gets a check before that design's next version. A defect
 of this one design goes in its own `source/verify_<thing>.py`. A defect another design could repeat

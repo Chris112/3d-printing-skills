@@ -30,27 +30,26 @@ These are PLA numbers. Fits by material, and what has been measured on prints: n
 
 ## Fits: start tight, test in the real material
 
-The user's prints from agent-chosen clearances have fitted loose, never tight (16 Oct 2026). Pick
+Prints from agent-chosen clearances have fitted loose, never tight. Pick
 the tight end of a range and loosen only when a test piece binds. A fit is never widened "to be
 safe" or to leave room for glue: superglue bonds best between near-touching surfaces.
 
-Ask which material the part prints in before choosing fit numbers. The functional parts so far
-(Kirby containers, Shower Hooks, Workbench Tower) were all printed in PETG, while the project
-template says PLA. PETG is slippery and less stiff: a smooth PETG lid gives nothing to grip, and an
-L-bracket flexes. A clearance tuned on a PLA test ring jammed on the PETG part (Kirby v1), and a thin
+Ask which material the part prints in before choosing fit numbers: functional parts are often
+printed in PETG while the project template says PLA. PETG is slippery and less stiff: a smooth PETG lid gives nothing to grip, and an
+L-bracket flexes. A clearance tuned on a PLA test ring jammed on the PETG part, and a thin
 test ring flexes where the real part does not, so test in the real material at the real part's
 stiffness.
 
-| Fit | Material | Result on the print | Print |
-|---|---|---|---|
-| Lugs turning in a groove | PETG | 0.15 mm radial: free, no wobble | Kirby v2 |
-| Plain plug sliding in a bore | PETG | 0.15 mm over 10 mm of height jammed; keep it ≥ 0.5 mm clear | Kirby v1 |
-| Vertical hole for a 12.5 mm toy bolt | PETG | 13.5 easy; 15 sloppy | Workbench Tower |
-| Horizontal teardrop hole, same bolt | PETG | 14.5 easy; 14 untried | Workbench Tower |
-| Printed bolt in a printed nut | PETG | fits, about 0.2 mm loose; crest 12.5 → 12.7 for snug (untried) | Workbench Tower |
-| Clip on 10 mm glass, TPU ribs in a PETG slot | PETG + TPU 90A | 8.7 mm rib-tip gap still slides a little; 8.6 next | Shower Hooks v1 |
-| Socket for a glued-in part, printed on its side | PETG | about 0.1 mm per side (the user's guidance; the socket itself is unprinted) | Shower Hooks v1 |
-| Ring a child slides a toothbrush handle through | not recorded | about 2 mm over the handle is easy; 0 mm over is "very snug" | Toothbrush Holders v1 |
+| Fit | Material | Result on the print |
+|---|---|---|
+| Lugs turning in a groove | PETG | 0.15 mm radial: free, no wobble |
+| Plain plug sliding in a bore | PETG | 0.15 mm over 10 mm of height jammed; keep it ≥ 0.5 mm clear |
+| Vertical hole for a 12.5 mm toy bolt | PETG | 13.5 easy; 15 sloppy |
+| Horizontal teardrop hole, same bolt | PETG | 14.5 easy; 14 untried |
+| Printed bolt in a printed nut | PETG | fits, about 0.2 mm loose; crest 12.5 → 12.7 for snug (untried) |
+| Clip on 10 mm glass, TPU ribs in a PETG slot | PETG + TPU 90A | 8.7 mm rib-tip gap still slides a little; 8.6 next |
+| Socket for a glued-in part, printed on its side | PETG | about 0.1 mm per side (guidance, not a printed result) |
+| Ring a child slides a toothbrush handle through | not recorded | about 2 mm over the handle is easy; 0 mm over is very snug |
 
 When a print reports a fit, add its row here.
 
@@ -73,9 +72,8 @@ their own shape criteria.
 
 Cut intended smooth curves into pieces by size, never by a fixed count per curve. A fixed count
 looks fine on a small curve and faceted on a big one. Six pieces per Bézier left 17 mm
-hearts with 5–6 mm flats and 30° kinks that showed in the slicer (Minnie Switch
-Surround, October 2026). The printed Eevee surround was built the same way, and
-`facets.py` finds 410 kinks on it.
+hearts with 5–6 mm flats and 30° kinks that showed in the slicer; `facets.py`
+finds 410 kinks on a surround built that way.
 
 | Toolkit | Setting |
 |---|---|
@@ -84,7 +82,7 @@ Surround, October 2026). The printed Eevee surround was built the same way, and
 
 - Measure in millimetres at print scale. A trace drawn in pixels and scaled by 0.12
   needs its flattening length divided by 0.12.
-- It costs about twice the triangles (Minnie: 29k to 62k) and under a minute of slice
+- It costs about twice the triangles (29k to 62k on one surround) and under a minute of slice
   time. Print time doesn't change.
 - Check the finished mesh with `scripts/facets.py part.3mf`. It slices under every
   colour layer's top and fails on runs of flats that stray 0.02 mm or more from the
@@ -119,7 +117,7 @@ For relief made of swept rods (ironwork, vines, scrolls):
   neighbour's centreline at a fixed spacing; straightening it to clear the gap
   breaks the no-straight-runs check.
 - **Don't paper over a gap with a filler shape.** A flat web filling every slot
-  under 1 mm (October 2026) read as "webbing everywhere": flat shelves with squared
+  under 1 mm read as "webbing everywhere": flat shelves with squared
   ends between rods that should simply touch. A filler is an element the reference
   doesn't have.
 - **Shallow-angle V's are normal.** Where a wavy rod meets a straight one at a
@@ -151,10 +149,9 @@ For relief made of swept rods (ironwork, vines, scrolls):
 Where two relief elements meet (a bubble on a frame, legs on a pot, a band on a hat, a cross on
 a lid), they overlap and unite, or the upper one lies on the lower one's surface. Never cut the
 lower one away under the upper one's footprint: the upper element's low domed edge then leaves a
-notch, groove or trench round itself. The user saw these "cut out" gaps on almost every Halloween
-v2 print (14 Oct 2026); the cause was the v1 painter's 'set' mode (a later element replaces the
-heights under it, low edge included), copied into v2 and locked in by a height check against v1.
-It was never a slicer limitation. Joined elements should be stronger and look physical: a drip
+notch, groove or trench round itself. These "cut out" gaps come from a painter's 'set' mode (a
+later element replaces the heights under it, low edge included), never from a slicer limitation.
+Joined elements should be stronger and look physical: a drip
 leaks over the rim and down the pot.
 
 `relief_paint.Painter` offers exactly three ways to meet, chosen per element:
@@ -167,16 +164,16 @@ leaks over the rim and down the pot.
 
 Never build "lies on" as the higher of the element's dome and the surface beneath, coloured over its
 whole outline: where the element's low edge is under the surface, its colour lands on the neighbour's
-flat top as a flat rim that looks like the colour bleeding (Vampire Coffin v2 'cover', 15 Oct 2026).
+flat top as a flat rim that looks like the colour bleeding.
 `filament_project.flush_tops` fails on the rim; `relief_checks.grooves` fails on the trench.
 
-An element that hangs mostly outside the body's outline needs real overlap with the body. The bat on
-the Vampire Coffin's top edge came off the printed part (16 Oct 2026), detached or snapped at the
+An element that hangs mostly outside the body's outline needs real overlap with the body. A figure on
+a lid's top edge has come off the printed part, detached or snapped at the
 plate. No check measures this yet: name such elements in the hand-over, or give them more of the body
 to sit on.
 
 Colour parts in the 3MF stay disjoint. Bambu Studio gives an overlap to whichever part comes later in
-its list, not to the higher surface (tested 14 Oct 2026). Disjoint parts that abut print fused, with no
+its list, not to the higher surface (tested). Disjoint parts that abut print fused, with no
 gap.
 
 ## Unions of many flat-bottomed parts
@@ -218,14 +215,14 @@ A recessed lid resting on a narrow ledge can slip past it when tilted.
 
 ## Lid locks and clicks
 
-From the Kirby containers (October 2026), all in PETG:
+From round twist-lock containers printed in PETG:
 
-- **No multi-turn screw thread on a round, smooth lid.** v1's 1.75-turn thread at 0.15 mm
+- **No multi-turn screw thread on a round, smooth lid.** A 1.75-turn thread at 0.15 mm
   clearance jammed before its stop, and a dome gives no grip to undo it. Use a drop-in
   quarter turn instead: lugs on the lid drop into vertical slots in the neck, then ride a
   helical groove (about 70°, 6 mm lead per turn, so it pulls down 1.2 mm) to a radial hard stop.
   Space the three lugs unevenly (0/112/232°) so the lid goes on one way round only.
-- **Only the lugs touch.** Keep the plain plug at least 0.5 mm clear of the bore; v1's plug
+- **Only the lugs touch.** Keep the plain plug at least 0.5 mm clear of the bore; a plug
   at 0.15 mm rubbed over 10 mm of height. Lug clearance of 0.15 mm turned freely without wobble.
 - **A click needs a spring.** A nub on a rigid lug or in the groove gave no click at 0.2 or
   0.4 mm interference, only a jam. Cut tangential arms from the plug bottom (4 mm tall,
@@ -238,11 +235,11 @@ From the Kirby containers (October 2026), all in PETG:
 - **Prove the motion on the solids:** sweep the lid along its open path (turn, then lift) and
   measure base ∩ lid volume at each step: zero everywhere except the click zone, colliding
   when lifted shut or turned past the stop, and no other angle drops in.
-- **Give a round lid something to twist.** The v2 Kirby lid fitted snugly but its smooth dome
-  (56 mm across, 12 mm tall) was "just hard to grip" for adults and impossible for kids. A fin on
-  top, front to back, 13 mm tall, 7 mm thick at the root and 5 at its rounded edge, was
-  "fantastic" (29 Oct 2026). Build it as the hull of two spheres buried in the dome and two at
-  the top edge, so it narrows upward and prints with no supports (`v2/source/tab_lid.py`).
+- **Give a round lid something to twist.** A lid that fitted snugly but had a smooth dome
+  (56 mm across, 12 mm tall) was hard for adults to grip and impossible for kids. A fin on
+  top, front to back, 13 mm tall, 7 mm thick at the root and 5 at its rounded edge, fixed it.
+  Build it as the hull of two spheres buried in the dome and two at
+  the top edge, so it narrows upward and prints with no supports.
 - **Test piece:** a cap cut from the real lid and rings cut from the real neck, one per
   interference, told apart by dimples. The cap has nothing to grip, so the real lid turns
   more easily than the test suggests.
@@ -316,7 +313,7 @@ the user's own part), *nominal* (a datasheet or a seller's drawing) or *estimate
 a guess). Record the label beside the number in the build. Anything not measured gets a test
 piece of that feature before the full print, or a one-line question asking the user to measure
 it. Include access clearances, not only the part outline: a plug body and its cable bend, a
-screwdriver's path, a snap cover's room to flex. The garage opener enclosure (October 2026)
+screwdriver's path, a snap cover's room to flex. One enclosure
 printed with supplied carrier holes that were wrong (two of four screws aligned), a USB-C
 opening that needed 2 mm cut by hand, and a cover lane too close to the edge to clip on.
 
@@ -324,28 +321,28 @@ opening that needed 2 mm cut by hand, and a cover lane too close to the edge to 
   drop it to the bed, and check it's one body (plus its sealed voids).
 - Examples: a 64 × 6 × 18 mm front-wall section with the notch, and a base corner
   with its pad and pocket plus a matching lid corner.
-- Test pieces get their own project file (`<test>_H2C.3mf` beside the real one), so the real
-  file holds only parts to keep. Thread rings added to plate 2 of the Workbench Tower set had to
-  be printed alone (31 Oct 2026). Several test pieces share a plate in that file; pauses at
+- Test pieces get their own project file (`<test>.3mf` beside the real one), so the real
+  file holds only parts to keep. Thread rings added to plate 2 of a real set had to
+  be printed alone. Several test pieces share a plate in that file; pauses at
   different heights are fine together.
 - Measure a thread's pitch across ten ridges or on a side-on photo. A pitch read as "about 3.5"
-  was 4.1, and the photo gave 4.05 to 4.12; the wrong pitch cost two test rounds (Workbench Tower).
+  was 4.1, and the photo gave 4.05 to 4.12; the wrong pitch cost two test rounds.
 - A test piece's layer times differ from the full part's, so it shows geometry
   problems, not every cooling problem.
 - Keep the tested feature at the real part's size, width included: cut the test
-  piece shorter, never narrower. Shower Hooks v1's grip clips were printed half the
-  hook's width to save time (9.75 h to 3 h), and the user found the real hook
-  "really unexpected" beside them (16 Oct 2026). If a test piece must differ, say how
+  piece shorter, never narrower. Grip clips printed at half a
+  hook's width to save time (9.75 h to 3 h) left the user surprised by the real hook
+  beside them. If a test piece must differ, say how
   in plain words in the message that hands it over, not only in PRINT_README.
 
 ## Soft TPU: infill, walls and squish
 
-For squishy parts (grips, bumpers, feet) in the user's TPU 90A or 95A HF. Researched
-2026-10-06 for the scooter grips. Only the stock 15 % grid has been printed.
+For squishy parts (grips, bumpers, feet) in TPU 90A or 95A HF. Only the
+stock 15 % grid has been printed; the other figures are researched, not tested.
 
-- **Bambu's stock TPU 90A H2C slice is firm:** grid 15 %, 2 walls, 5 top / 3 bottom
-  shell layers (read from a sliced 3MF). The user has found 15 % too firm before,
-  but for the scooter grips' ring bumper it was fine (2026-10-06).
+- **Bambu's stock TPU 90A slice is firm:** grid 15 %, 2 walls, 5 top / 3 bottom
+  shell layers (read from a sliced 3MF). It can feel too firm for a soft grip,
+  but was fine for a ring bumper.
 - **Default for soft parts: gyroid 10 %, 2 walls.** Gyroid squashes evenly in every
   direction. Grid stacks into vertical columns that resist end-on compression.
 - **Hardness rises steeply up to about 50 % infill, then flattens.** One study of
@@ -354,10 +351,10 @@ For squishy parts (grips, bumpers, feet) in the user's TPU 90A or 95A HF. Resear
   grips and 45–50 % for heavy-duty ones.
 - **Walls stiffen more than infill.** Thick walls make soft TPU feel rigid. Keep 2
   walls on thin flexing features: a third wall makes a 2.4 mm ring lip almost solid.
-- **Thin TPU liners on PETG (printed once, Shower Hooks v1, 16 Oct 2026):** a 1.2 mm TPU
+- **Thin TPU liners on PETG (printed once):** a 1.2 mm TPU
   base with 1 mm ribs, the hook printed on its side. The ribbed bands gripped the glass, but
   the straight runs between them came out rough and hairy, with strings across the slot
-  (the user had switched to Arachne walls and Bambu's 0.20 mm High Quality process). Cause
+  (sliced with Arachne walls and Bambu's 0.20 mm High Quality process). Cause
   not established; next time make the base at least 3 line widths with no ribs, or test a
   short straight run first. Dovetail keys (one per rib band per side, two into the crown)
   held the liner, but its free ends curled up a little between keys: put a key at each

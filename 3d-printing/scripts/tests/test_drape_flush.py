@@ -1,5 +1,5 @@
 """Known-bad and behaviour checks for drape() and flush_tops(): an element coloured over its whole
-footprint with the higher of its dome and the wood (Vampire Coffin v2 'cover', 15 Oct 2026) leaves a
+footprint with the higher of its dome and the wood leaves a
 rim of the wood's flat top in its colour, which must fail; the same element draped must pass."""
 import numpy as np
 import manifold3d as m3

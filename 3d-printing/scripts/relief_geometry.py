@@ -1,5 +1,5 @@
 """Native relief building blocks in millimetres: capped sweeps, domes, rounded rectangles and
-curves sampled by length. Used by the Halloween v2 builds; see colour-relief-pipeline.md.
+curves sampled by length. See colour-relief-pipeline.md.
 
     from relief_geometry import STEP, segs, rr, cs, sample, cubic, cap, sweep, footprint, top_height, drape
     rail = sweep(sample(points), 4.0, 3.0, 4.2)            # half-round rod tapering 4 -> 3 mm, 4.2 tall
@@ -64,7 +64,7 @@ def top_height(solid, points):
     """Height of the solid's top surface above each (x, y) point (0 where there is nothing): vertical
     rays against its upward-facing triangles, bucketed on a grid of about one triangle per cell (vectorised, in bounded chunks).
     The solid is first split to edges of at most 1 mm (exact: flat faces stay flat): a domed fill's flat top is a fan of
-    long slivers, and every (sliver, cell) pair under it times the points in that cell ran to tens of GB (Rudolph, Nov 2026)."""
+    long slivers, and every (sliver, cell) pair under it times the points in that cell ran to tens of GB."""
     mesh = solid.refine_to_length(1.0).to_mesh64(); V = np.asarray(mesh.vert_properties)[:, :3]; T = V[np.asarray(mesh.tri_verts)]
     a, b, c = T[:, 0], T[:, 1], T[:, 2]
     area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])

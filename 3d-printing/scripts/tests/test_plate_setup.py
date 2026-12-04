@@ -1,4 +1,4 @@
-"""Known-bad test for the plate setup (Shower Hooks v1, 16 Oct 2026): every part written into one object made the
+"""Known-bad test for the plate setup: every part written into one object made the
 user regroup the project by hand. write_project with objects must give one object per piece, each on its plate,
 and plate_check must fail the old one-object form when it holds separate pieces. Run with run.py."""
 import json
@@ -34,16 +34,16 @@ with tempfile.TemporaryDirectory() as d:
     with zipfile.ZipFile(d / 'plates.3mf') as z:
         written = json.loads(z.read('Metadata/project_settings.config'))
         assert written['wipe_tower_x'] == ['165', '165']
-        # only the slots the parts use (Christmas v1, 5 Nov 2026: the user disliked 15 unused template filaments in every file)
+        # only the slots the parts use, not every filament in the template
         assert written['filament_colour'] == ['#F4F2EC', '#000000', '#F330F9', '#FFD00B'], written['filament_colour']
         assert written['filament_type'] == ['PLA'] * 4 and written['nozzle_diameter'] == ['0.4', '0.4']
         assert written['nozzle_temperature'] == [str(220 + f) for f in range(4) for _ in range(3)], written['nozzle_temperature']
         assert written['flush_volumes_matrix'] == [str(100 * e + 10 * i + j) for e in range(2) for i in range(4) for j in range(4)]
-        # known bad: left 7 long with one filament kept, this list crashed the slicer CLI (cookie cutter, 23 Nov 2026)
+        # known bad: left 7 long with one filament kept, this list crashed the slicer CLI
         assert written['different_settings_to_system'] == ['process', 'f0', 'f1', 'f2', 'f3', 'printer'], written['different_settings_to_system']
         assert re.findall(r'key="filament_maps" value="([^"]*)"', z.read('Metadata/model_settings.config').decode()) == ['1 1 1 2'] * 2
         assert sorted(n for n in z.namelist() if n.startswith('3D/Objects/')) == [f'3D/Objects/object_{k}.model' for k in range(1, 5)]
-        # each plate is named after what is on it, not the template's plate (Christmas v1, 5 Nov 2026: 'Haunted House' on Santa)
+        # each plate is named after what is on it, not the template's plate
         names = re.findall(r'key="plater_name" value="([^"]*)"', z.read('Metadata/model_settings.config').decode())
         assert names == ['hook A, hook C', 'topper A, topper C'], names
     # five plates: three columns, a second row below
@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as d:
     rows, fails = check(d / 'flat.3mf')
     assert len(rows) == 1 and rows[0]['bodies'] == 4 and fails, rows
     # a shell too small to print (here a 0.05 mm cube) beside a piece is not a second piece; two real
-    # pieces still fail (Kirby Containers: unions of colour parts leave zero-volume shells on shared faces)
+    # pieces still fail (unions of colour parts leave zero-volume shells on shared faces)
     speck = [dict(name='speck', plate=1, parts=[('body', 1, box(50, 50)), ('dot', 2, box(80, 80, 0.05, 0.05, 0.05))])]
     write_project(d / 't.3mf', d / 'speck.3mf', speck, 'speck')
     rows, fails = check(d / 'speck.3mf')

@@ -1,7 +1,7 @@
 """Slice a Bambu project with Bambu Studio, keeping its embedded printer, filament and process
 settings and its layer pauses (no presets are reloaded, so the prime-tower setting survives).
 
-    python scripts/run.py slice_project.py project_unsliced.3mf out_H2C.3mf [--workdir DIR]
+    python scripts/run.py slice_project.py project_unsliced.3mf out_sliced.3mf [--workdir DIR]
 
 Calls Bambu Studio's command line (found by tools.py; BAMBU_STUDIO_CLI overrides it). Keep the files on a local drive:
 network paths make the slicer slow and fragile. The slicer's stdout, result.json and the raw

@@ -37,9 +37,9 @@ def design(folder, recorded=True, plates=(PLATE,)):
     for sub in ('source', 'development', 'validation/slice'):
         (folder / sub).mkdir(parents=True)
     (folder / 'source/contract.json').write_text(json.dumps({'name': 'x', 'witnesses': {'points': []}}))
-    (folder / 'development/x_H2C_unsliced.3mf').write_text('export')
-    sliced = folder / 'development/x_H2C_candidate.3mf'; slice_file(sliced)
-    (folder / 'x_H2C.3mf').write_text('root as the user saved it')
+    (folder / 'development/x_unsliced.3mf').write_text('export')
+    sliced = folder / 'development/x_candidate.3mf'; slice_file(sliced)
+    (folder / 'x.3mf').write_text('root as the user saved it')
     reports = {'sliced_intent.json': {'file_sha256': hashlib.sha256(sliced.read_bytes()).hexdigest(), 'flange_pass': None,
                                       'rounded_opening_clearance_pass': None, 'colour_columns_reach_bed': {}},
                'gcode_witness.json': {'witnesses': [{'pass': True}]},
@@ -64,14 +64,14 @@ with tempfile.TemporaryDirectory() as d:
     good = design(d / 'good')
     done = handover(good, '--write-root')
     assert done.returncode == 0 and 'all checks pass' in done.stdout, done.stdout + done.stderr
-    assert (good / 'x_H2C.3mf').read_text() == 'export'
+    assert (good / 'x.3mf').read_text() == 'export'
 
     # known bad: the export changed after its checks ran
     stale = design(d / 'stale')
-    (stale / 'development/x_H2C_unsliced.3mf').write_text('export, changed after its checks')
+    (stale / 'development/x_unsliced.3mf').write_text('export, changed after its checks')
     done = handover(stale, '--write-root')
     assert done.returncode != 0 and 'all checks pass' not in done.stdout, done.stdout + done.stderr
-    assert (stale / 'x_H2C.3mf').read_text() == 'root as the user saved it'
+    assert (stale / 'x.3mf').read_text() == 'root as the user saved it'
 
     # known bad: reports with no record that their steps ran on these files
     done = handover(design(d / 'unrecorded', recorded=False), '--write-root')
@@ -82,17 +82,17 @@ with tempfile.TemporaryDirectory() as d:
     (edited / 'source/contract.json').write_text(json.dumps({'name': 'x', 'witnesses': {'points': [], 'tower_area': [0, 256, 0, 256]}}))
     done = handover(edited, '--write-root')
     assert done.returncode != 0 and 'all checks pass' not in done.stdout, done.stdout + done.stderr
-    assert (edited / 'x_H2C.3mf').read_text() == 'root as the user saved it'
+    assert (edited / 'x.3mf').read_text() == 'root as the user saved it'
 
     # known bad: another slice put in place of the checked one, then resumed at precision: the slice step never ran on it
     swapped = design(d / 'swapped')
-    sliced = swapped / 'development/x_H2C_candidate.3mf'; slice_file(sliced, 'G1 X2 E1')
+    sliced = swapped / 'development/x_candidate.3mf'; slice_file(sliced, 'G1 X2 E1')
     intent = json.loads((swapped / 'validation/sliced_intent.json').read_text())
     (swapped / 'validation/sliced_intent.json').write_text(json.dumps({**intent, 'file_sha256': hashlib.sha256(sliced.read_bytes()).hexdigest()}))
     record(swapped, rebuild.STEPS[rebuild.STEPS.index('precision'):rebuild.STEPS.index('facets')])
     done = handover(swapped, '--write-root')
     assert done.returncode != 0 and 'slice' in done.stderr, done.stdout + done.stderr
-    assert (swapped / 'x_H2C.3mf').read_text() == 'root as the user saved it'
+    assert (swapped / 'x.3mf').read_text() == 'root as the user saved it'
 
     # known bad: a report says the check failed
     failed = design(d / 'failed')
@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory() as d:
     done = handover(failed, '--write-root')
     assert done.returncode != 0 and 'PASS  handover' not in done.stdout, done.stdout + done.stderr
     assert 'exported_surface_health' in done.stdout + done.stderr
-    assert (failed / 'x_H2C.3mf').read_text() == 'root as the user saved it'
+    assert (failed / 'x.3mf').read_text() == 'root as the user saved it'
 
     # two plates: the estimate is the sum, the second plate's warning is reported, and what was only checked on plate 1 is listed
     second = {'warning_message': 'floating regions', 'total_predication': 6000, 'filaments': [{'main_used_g': 10, 'total_used_g': 20}]}

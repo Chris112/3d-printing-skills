@@ -1,6 +1,6 @@
 """Colour-depth witnesses and prime-tower placement, read from a sliced project's actual G-code.
 
-    python scripts/run.py gcode_witness.py sliced_H2C.3mf witnesses.json --out validation/gcode_witness.json
+    python scripts/run.py gcode_witness.py sliced.3mf witnesses.json --out validation/gcode_witness.json
 
 witnesses.json, in bed mm (the slicer's coordinates):
     [{"label": "moon", "bed_xy": [152.8, 87.3], "only": "#F3E7B0", "top_mm": 4.0}, ...]
@@ -10,7 +10,7 @@ with no dark filament buried under it. "first_mm" (default the first layer) rela
 for a colour that sits on a backing on purpose.
 
 Prime tower (more than one filament printed): the project requests it, the G-code has tower
-blocks, the tower lies inside --tower-area (H2C multi-colour area by default) and clears the
+blocks, the tower lies inside --tower-area (the project's printable area by default) and clears the
 part by --tower-gap mm. Exit 1 on any failure. Arcs (G2/G3) are sampled every 0.05 mm.
 Only the first plate's G-code is read: keep the witnessed piece on plate 1.
 """
@@ -85,7 +85,7 @@ def main():
     ap.add_argument('--out', type=Path)
     ap.add_argument('--radius', type=float, default=.25, help='mm around each witness point')
     ap.add_argument('--first-radius', type=float, help='mm around the point on the first layer only (default --radius); narrow strokes print their first layer as wall lines about 0.3 mm off centre')
-    ap.add_argument('--tower-area', type=float, nargs=4, default=[25, 325, 0, 320], metavar=('X0', 'X1', 'Y0', 'Y1'))
+    ap.add_argument('--tower-area', type=float, nargs=4, metavar=('X0', 'X1', 'Y0', 'Y1'), help="default: the project's printable area")
     ap.add_argument('--tower-gap', type=float, default=5, help='mm the tower must clear the part by')
     a = ap.parse_args()
     settings, gcode = read(a.file)
@@ -126,7 +126,8 @@ def main():
             t, p = np.array(tower_pts), np.array(part_pts)
             lo, hi, plo, phi = t.min(0), t.max(0), p.min(0), p.max(0)
             gap = max(lo[1] - phi[1], plo[1] - hi[1], lo[0] - phi[0], plo[0] - hi[0])
-            x0, x1, y0, y1 = a.tower_area
+            bed = [[float(v) for v in corner.split('x')] for corner in settings['printable_area']]
+            x0, x1, y0, y1 = a.tower_area or [min(x for x, _ in bed), max(x for x, _ in bed), min(y for _, y in bed), max(y for _, y in bed)]
             tower.update(bounds_xy_mm=[lo.tolist(), hi.tolist()], part_bounds_xy_mm=[plo.tolist(), phi.tolist()], clearance_mm=float(gap),
                          inside_area=bool(lo[0] >= x0 and hi[0] <= x1 and lo[1] >= y0 and hi[1] <= y1))
         tower['pass'] = bool(tower['enable_prime_tower'] == '1' and tower['feature_blocks'] > 0 and tower.get('inside_area')

@@ -41,7 +41,7 @@ assert np.allclose(new, old, rtol=0, atol=1e-9), np.abs(new - old).max()
 assert new.max() > 4.9 and (new > 0).sum() > 1000
 print(f'PASS: vectorised top_height identical to the loop ({len(mesh.tri_verts)} triangles, {len(pts)} points): {t_old:.2f}s -> {t_new:.2f}s')
 
-# Known bad (Rudolph's head, Nov 2026): a dense dome sampled at drape's 0.1 mm refinement took over 12 GB.
+# Known bad: a dense dome sampled at drape's 0.1 mm refinement took over 12 GB.
 from relief_geometry import cs
 t = np.linspace(0, 2 * np.pi, 3000, endpoint=False)
 plate = dome(cs(np.c_[22 * np.cos(t), 18 * np.sin(t)]), 5.0, 1.0, 5.0)

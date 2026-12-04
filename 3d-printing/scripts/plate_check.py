@@ -1,7 +1,7 @@
 """Check a Bambu project's plate setup: one object per physical piece, each object on its plate's bed.
 
-The user regroups whatever lands in one object: Shower Hooks v1 went out as a single object holding both hooks
-and both toppers, and came back re-saved as four "Assembly" objects, toppers on plate 2 (16 Oct 2026). This
+The user regroups whatever lands in one object: a project that went out as a single object holding two hooks
+and two toppers came back re-saved as four "Assembly" objects, toppers on plate 2. This
 reads the project (its own saves or Bambu's), unions each object's parts and counts the separate bodies, and
 checks each object lies inside the bed of the plate its model_instance names. Exit 1 on an object with more
 than one body (--allow NAME for a deliberate kit, such as loose pins printed as one object) or off its plate.
@@ -76,7 +76,7 @@ def check(path, allow=()):
         for v in o['parts'].values():
             whole += v
         # zero-volume shells that unions of colour parts leave along shared faces are not pieces
-        # (Kirby Containers, 28 Oct 2026: 1 body plus 909 shards totalling -9e-14 mm3)
+        # (seen: 1 body plus 909 shards totalling -9e-14 mm3)
         shells = whole.decompose()
         bodies = sum(1 for b in shells if b.volume() > MIN_BODY_MM3)
         shards = len(shells) - bodies

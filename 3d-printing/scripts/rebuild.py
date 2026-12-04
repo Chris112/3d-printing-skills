@@ -2,15 +2,15 @@
 
     python scripts/run.py rebuild.py <design-dir> [--write-root] [--facets] [--from STEP] [--critique NN]
 
-The design supplies source/build.py (writes development/<name>_H2C_unsliced.3mf and
+The design supplies source/build.py (writes development/<name>_unsliced.3mf and
 validation/build.json) and source/contract.json (name, title, fit, reference art, witnesses, allowed
 exceptions, what is never verified digitally). Everything else is the skill's:
 
     build -> plate_check -> verify_intent -> relief_checks -> surface_health -> slice -> precision
     -> verify_intent -> surface_health -> relief_checks -> gcode_witness [-> facets] -> handover.json
 
-The slice goes to development/<name>_H2C_candidate.3mf and stays there as evidence. The hand-over is
-the checked export, unsliced (the user slices it): --write-root copies it to the root <name>_H2C.3mf
+The slice goes to development/<name>_candidate.3mf and stays there as evidence. The hand-over is
+the checked export, unsliced (the user slices it): --write-root copies it to the root <name>.3mf
 once every check passes (the user re-saves root files in Bambu Studio; replace one only when they say so).
 Each step's output is kept in validation/rebuild/<step>.log and one PASS/FAIL line is printed; the
 run stops at the first failure. facets.py takes minutes and is advisory, so it runs only with --facets.
@@ -45,9 +45,9 @@ class Rebuild:
     def __init__(self, design, write_root, facets, critique):
         self.design = design = Path(design).resolve(); self.source = design / 'source'; self.val = design / 'validation'
         self.contract = json.loads((self.source / 'contract.json').read_text()); self.name = self.contract['name']
-        self.unsliced = design / 'development' / f'{self.name}_H2C_unsliced.3mf'
-        self.sliced = design / 'development' / f'{self.name}_H2C_candidate.3mf'
-        self.root = design / f'{self.name}_H2C.3mf' if write_root else None
+        self.unsliced = design / 'development' / f'{self.name}_unsliced.3mf'
+        self.sliced = design / 'development' / f'{self.name}_candidate.3mf'
+        self.root = design / f'{self.name}.3mf' if write_root else None
         self.logs = self.val / 'rebuild'; self.logs.mkdir(parents=True, exist_ok=True)
         self.facets = facets; self.critique = critique
         self.state = self.logs / 'steps.json'; self.results = json.loads(self.state.read_text()) if self.state.exists() else {}
@@ -85,7 +85,7 @@ class Rebuild:
 
     def witnesses_file(self):
         w = self.contract['witnesses']; out = self.val / 'witnesses_bed.json'
-        if self.contract.get('frame', w.get('frame', 'bed')) == 'artwork':   # Halloween family: bed = (cx + y, cy + x)
+        if self.contract.get('frame', w.get('frame', 'bed')) == 'artwork':   # artwork frame: bed = (cx + y, cy + x)
             cx, cy = json.loads((self.val / 'build.json').read_text())['bed_center_xy_mm']
             pts = [{**p, 'bed_xy': [cx + p['xy'][1], cy + p['xy'][0]]} for p in w['points']]
         else:
@@ -195,7 +195,7 @@ class Rebuild:
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('design', type=Path)
-    ap.add_argument('--write-root', action='store_true', help='once every check passes, copy the checked unsliced export to <name>_H2C.3mf in the design root (default: leave the root alone)')
+    ap.add_argument('--write-root', action='store_true', help='once every check passes, copy the checked unsliced export to <name>.3mf in the design root (default: leave the root alone)')
     ap.add_argument('--facets', action='store_true', help='also run facets.py (advisory, minutes)')
     ap.add_argument('--from', dest='start', default='build', choices=STEPS, help='resume at this step')
     ap.add_argument('--critique', help='critique round NN to record in handover.json (default: the latest)')

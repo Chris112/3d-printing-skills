@@ -17,9 +17,9 @@ runs it on the file too (--allow-flush A:B for a deliberate flat inlay).
 
 | Check | Seen on | Flags | Deliberate version |
 |---|---|---|---|
-| grooves | Halloween v2 (every print): the v1 'set' painter cut each element's low domed edge into the 5 mm wood | a valley narrower than `width` (2 mm) with a vertical cut face taller than `depth` (1.5 mm) on one side | engraving or a sunk band whose colour or element name is in `ignore`; a step wider than `width`; the sloped valley where two domes meet by union |
-| colour_islands | raster colour leftovers (Haunted House posts) | a connected top region of one colour under `min_mm2` (1 mm2) | none: move or widen the element |
-| hairline_gaps | thickened rods (Scrollwork); claw tips 0.6 mm from the next finger (Vampire Coffin) | slots narrower than `width` (1 mm) and larger than `min_mm2` (2 mm2): empty, or over a surface more than `drop` (2 mm) below both sides | V-tips where rods meet at a shallow angle stay under 2 mm2 |
+| grooves | a 'set' painter cut each element's low domed edge into the 5 mm wood | a valley narrower than `width` (2 mm) with a vertical cut face taller than `depth` (1.5 mm) on one side | engraving or a sunk band whose colour or element name is in `ignore`; a step wider than `width`; the sloped valley where two domes meet by union |
+| colour_islands | raster colour leftovers on straight posts | a connected top region of one colour under `min_mm2` (1 mm2) | none: move or widen the element |
+| hairline_gaps | thickened rods; claw tips 0.6 mm from the next finger | slots narrower than `width` (1 mm) and larger than `min_mm2` (2 mm2): empty, or over a surface more than `drop` (2 mm) below both sides | V-tips where rods meet at a shallow angle stay under 2 mm2 |
 
 A finding the user has seen and accepted is waived in `contract.json` (`"relief_checks": {"waive":
 {"hairline_gaps": "reason"}}`): the check still runs and the hand-over records WAIVED with the
@@ -177,13 +177,13 @@ def main():
              'colour_islands': colour_islands(maps, min_mm2=a.island_mm2),
              'hairline_gaps': hairline_gaps(maps, min_mm2=a.gap_mm2)}
     # The flat-rim 'bleed' on the file itself: check_parts runs it in the build, but a design with its
-    # own painter (Graveyard v2's 'max' grass, printed 15 Oct 2026) never calls check_parts.
+    # own painter never calls check_parts.
     allowed = {frozenset(f.split(':')) for f in a.allow_flush}
     found['flush_tops'] = [f for f in flush_tops([(n, i, v) for i, (n, v) in enumerate(parts)]) if frozenset(f['colours']) not in allowed]
     if a.build and a.build.exists():
         b = json.loads(a.build.read_text()); steps = b.get('steps', [])
         to_frame = None
-        if 'bed_center_xy_mm' in b and b.get('frame', 'artwork') == 'artwork':   # Halloween family: artwork x = bed y - cy, artwork y = bed x - cx
+        if 'bed_center_xy_mm' in b and b.get('frame', 'artwork') == 'artwork':   # artwork frame: artwork x = bed y - cy, artwork y = bed x - cx
             cx, cy = b['bed_center_xy_mm']; to_frame = lambda x, y: (y - cy, x - cx)
         for key in ('grooves', 'hairline_gaps'):
             attribute(found[key], steps, to_frame)

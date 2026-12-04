@@ -1,9 +1,9 @@
 """Compare a working opening (a hook's throat, a clip's slot) between the reference product and the new model.
 
-A styling change can shrink an opening the user relies on while every number in the notes still passes. Shower
-Hooks v1 kept the original's 20 mm J gap and tip heights, but full-round U bends narrowed the bottom of each
+A styling change can shrink an opening the user relies on while every number in the notes still passes. A
+redesigned hook kept the original's 20 mm J gap and tip heights, but full-round U bends narrowed the bottom of each
 throat to 9-17 mm and ended the tips 1.5 mm lower, and the hook grew from 15 to 25 mm wide: towels and
-flannels "only just fit" (printed 16 Oct 2026). A hanging loop goes round the hook's width, so the depth along
+flannels "only just fit" once printed. A hanging loop goes round the hook's width, so the depth along
 --axis is a working dimension too.
 
 This sections each model across --axis (default z: a profile extruded along z, or a hook printed on its side),
@@ -14,9 +14,9 @@ opening is narrower than the reference's by more than --tol at any height above 
 more than --tol lower, or its depth along --axis differs by more than --tol (pass --allow-depth only when the
 user agreed the new width).
 
-  openings.py --ref original.3mf --ref-window=90,45,130,100 --model hooks_H2C.3mf --parts 'hook_A$' \\
+  openings.py --ref original.3mf --ref-window=90,45,130,100 --model hooks.3mf --parts 'hook_A$' \\
       --window=20,30,80,75 --up=-x
-  openings.py --show hooks_H2C.3mf --parts hook_A     # print the section's solid outline boxes
+  openings.py --show hooks.3mf --parts hook_A     # print the section's solid outline boxes
 """
 import argparse
 import json

@@ -122,18 +122,17 @@ Python through Bambu Studio on this machine.
 
 ## The user's printer
 
-The skill was written on a Bambu Lab H2C (0.4 mm nozzle, 0.2 mm layers, PLA, seven hotends).
-Ask which printer the user has and record it. On another printer these still say H2C:
+Relief and hand-over projects take their printer, process and filament settings from the user's
+template project, so no script assumes a printer model. Ask which printer the user has, record it, and settle these:
 
-| Where | What it assumes | On another printer |
-|---|---|---|
-| `rebuild.py` and the references | print files are named `<name>_H2C.3mf` | the name is only a label; the settings come from the template |
-| `gcode_witness.py --tower-area` | default `25 325 0 320` (X0 X1 Y0 Y1), the H2C's multi-colour area | put the printer's printable area in each relief design's contract as `witnesses.tower_area` (bed sizes are in verification.md; a 256 mm bed is `[0, 256, 0, 256]`); `rebuild.py` passes it on. Record it in the profile's Printer row |
-| `slice_with_pause.py --printer` | default `H2C` | pass the user's model |
-| concept-gallery.md, "Before drawing" | at most 7 colours, one per hotend | one AMS holds 4, and on a single-nozzle printer every colour change purges; agree a limit with the user |
+| Where | What to set |
+|---|---|
+| `slice_with_pause.py --printer` | the user's model as bambu-studio-ai names it (`X1C`, `P1S`, `H2C`, ...) |
+| a relief design's `witnesses.tower_area` | only where the printer prints multi-colour in less than its printable area (an H2C: `[25, 325, 0, 320]`); otherwise the tower check uses the project's printable area. Record it in the profile's Printer row |
+| concept-gallery.md, "Before drawing" | the most colours to draw: one per hotend where the printer has several; one AMS holds 4, and on a single-nozzle printer every colour change purges, so agree a limit with the user |
 
 Fit clearances, feature sizes and the checks themselves do not depend on the printer model, but
-they were measured at 0.4 mm / 0.2 mm; a different nozzle or layer height needs its own test piece
+they were measured with a 0.4 mm nozzle and 0.2 mm layers; a different nozzle or layer height needs its own test piece
 (print-geometry.md, "Test pieces").
 
 ## The profile

@@ -38,9 +38,9 @@ deep.recess('brown', cs(densify([(5, 9.5), (25, 9.5), (25, 10.5), (5, 10.5)])), 
 maps = top_maps(parts_of(deep))
 assert grooves(maps) and grooves(maps, ignore=('brown',)) == [], 'a 2 mm deep cut is a groove unless its colour is allowed'
 
-# Two domes meeting edge to edge by union (a bat body against the coffin's dome) leave a sloped valley: not a groove.
-meet = Painter(); meet.fill('black', [(0, 0), (12, 0), (12, 20), (0, 20)], 3.6, 1.8, 1.5, 'union', name='bat body')
-meet.fill('wood', [(12, 0), (30, 0), (30, 20), (12, 20)], 5.0, 3, 1.0, 'union', name='coffin')
+# Two domes meeting edge to edge by union (a body against a lid's dome) leave a sloped valley: not a groove.
+meet = Painter(); meet.fill('black', [(0, 0), (12, 0), (12, 20), (0, 20)], 3.6, 1.8, 1.5, 'union', name='body')
+meet.fill('wood', [(12, 0), (30, 0), (30, 20), (12, 20)], 5.0, 3, 1.0, 'union', name='lid')
 maps = top_maps(parts_of(meet))
 assert grooves(maps) == [], grooves(maps)
 assert hairline_gaps(maps) == [], hairline_gaps(maps)

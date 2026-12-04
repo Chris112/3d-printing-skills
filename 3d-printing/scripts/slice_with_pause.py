@@ -1,6 +1,6 @@
 """Slice a single-colour part for a Bambu printer with pauses built in, and prove it.
 
-  slice_with_pause.py part.stl out_sliced.3mf --z 71.6 [--z 21.6] [--printer H2C] [--material PLA]
+  slice_with_pause.py part.stl out_sliced.3mf --printer X1C --z 71.6 [--z 21.6] [--material PLA]
 
 Slices the STL with Bambu Studio's own profiles (bambu-studio-ai slice.py), drops
 that G-code, adds the pauses, re-slices with the project's embedded settings and
@@ -22,7 +22,7 @@ import tools
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('stl'); ap.add_argument('out')
 ap.add_argument('--z', type=float, action='append', required=True)
-ap.add_argument('--printer', default='H2C'); ap.add_argument('--material', default='PLA')
+ap.add_argument('--printer', required=True, help="the user's model, as bambu-studio-ai names it"); ap.add_argument('--material', default='PLA')
 a = ap.parse_args()
 out = Path(a.out)
 BAMBU, BAMBU_AI = tools.bambu_studio(), tools.bambu_studio_ai()

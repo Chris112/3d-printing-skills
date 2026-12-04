@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as d:
     (home / '.3d-printing' / 'tools.env').write_text(f'BAMBU_STUDIO_CLI={studio}\nBAMBU_STUDIO_AI={home / "ai"}\n', encoding='utf-8')
     env = {k: v for k, v in os.environ.items() if k not in ('BAMBU_STUDIO_CLI', 'BAMBU_STUDIO_AI')}
     env.update(HOME=str(home), USERPROFILE=str(home))
-    done = subprocess.run([sys.executable, str(here / 'slice_with_pause.py'), str(home / 'part.stl'), str(home / 'out.3mf'), '--z', '6'],
+    done = subprocess.run([sys.executable, str(here / 'slice_with_pause.py'), str(home / 'part.stl'), str(home / 'out.3mf'), '--z', '6', '--printer', 'X1C'],
                           env=env, capture_output=True, encoding='utf-8', errors='replace')
     assert f'first slice sees: {studio}' in done.stderr, done.stderr
 print('PASS: the Bambu Studio set in tools.env reaches the first slice')

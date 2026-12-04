@@ -87,7 +87,7 @@ def flip_collinear_faces(mesh, passes=200):
     """Zero-area faces whose three corners lie on a line (a 'cap': every edge long, so no short edge to collapse) are
     removed by flipping their long edge into the neighbour across it: (b, u, w) with b on u-w, and (w, u, d) become
     (b, u, d) and (b, d, w). Same surface, same watertight topology. Booleans leave whole fans of these along straight
-    edges (Christmas house, Nov 2026: 1007), so a cap is flipped only into a neighbour with area: each flip removes one,
+    edges (1007 on one design), so a cap is flipped only into a neighbour with area: each flip removes one,
     and a fan unwinds from its end. Returns the mesh; leaves any face it can't flip for the caller."""
     V = mesh.vertices; F = mesh.faces.copy()
     for _ in range(passes):

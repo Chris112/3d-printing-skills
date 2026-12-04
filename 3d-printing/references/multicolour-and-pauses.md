@@ -10,7 +10,7 @@
 ## Colour projects
 
 Multi-colour relief follows [colour-relief-pipeline.md](colour-relief-pipeline.md): one closed
-solid per filament written into an H2C project template (`filament_project.py`), sliced with
+solid per filament written into a project template from the user's printer (`filament_project.py`), sliced with
 `slice_project.py` and checked with `gcode_witness.py`.
 
 **Keep the prime tower.** A project derived from a template inherits that template's
@@ -74,7 +74,7 @@ Pauses live in the project as `Metadata/custom_gcode_per_layer.xml`.
   without the pause can be printed by mistake, which seals the pockets empty.
 - Several pauses on one plate work, for example test pieces with pockets at
   different heights.
-- A single-colour part: `scripts/slice_with_pause.py part.stl out.3mf --z ...` slices the STL
+- A single-colour part: `scripts/slice_with_pause.py part.stl out.3mf --printer <model> --z ...` slices the STL
   for the printer, adds the pauses, re-slices with the embedded settings and verifies the pause
   layers. The output is ready to print. A multi-colour project gets its pauses with
   `pauses.py add` and is sliced in Bambu Studio by the user.

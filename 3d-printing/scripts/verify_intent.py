@@ -15,11 +15,11 @@ Reads <design-dir>/source/contract.json:
     "reference_art": {"file": "validation/reference/v1_art.npz", "downsample": 2,
                       "height_tolerance_mm": 0.3, "max_off_share": 0.01}        (optional)
     "frame": "artwork"            fit, witnesses and steps are in artwork mm (x right, y down the wall);
-                                  bed = (cx + y, cy + x), the Halloween family convention. Default "bed".
+                                  bed = (cx + y, cy + x). Default "bed".
 and <design-dir>/validation/build.json (written by build.py): bed_center_xy_mm, and
 paths.intentional_changes {boxes_xyxy_mm, colours, colour_margin_mm} to leave out of the comparison.
-The report keeps the keys the per-design scripts wrote (pass, rounded_opening_clearance_pass,
-flange_pass, file_sha256, ...), so critique guards keep working. Exit 1 when the contract fails.
+The report's keys include pass, rounded_opening_clearance_pass, flange_pass and file_sha256.
+Exit 1 when the contract fails.
 """
 import argparse
 import hashlib

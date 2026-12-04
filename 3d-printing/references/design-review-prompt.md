@@ -14,7 +14,7 @@ Files in {PACK}:
 Method:
 1. Look at `model_top.png` at full size for a minute before anything else. Describe the
    design to yourself in two sentences: what it shows and how it's arranged.
-2. Go element by element. For each kind of repeated element (faces, leaves, bats, stars,
+2. Go element by element. For each kind of repeated element (faces, leaves, birds, stars,
    letters), compare the instances with each other.
 3. Look inside every enclosed opening (each eye, mouth, window, the gaps in lettering). Is
    anything sitting inside one that doesn't connect to its edge, or a patch of a different
@@ -26,7 +26,7 @@ Report only things that fit one of these types:
 | Type | Looks like |
 |---|---|
 | looks-like-a-mistake | a small mark, patch, square, stub or gap that reads as an error rather than a choice (a dot of colour floating in a window, a stray fleck, a notch in a rim) |
-| inconsistent | one instance of a repeated element breaks the pattern the others set, and nothing suggests it's deliberate (one bat with rounded wings where the others are pointed) |
+| inconsistent | one instance of a repeated element breaks the pattern the others set, and nothing suggests it's deliberate (one bird with rounded wings where the others are pointed) |
 | repetitive | identical copies where variety would look natural (five identical stars in a row) |
 | awkward | an element that sits badly: crowded against an edge, poking past a border, a leaf or curl stuck on where nothing grows, a join that looks glued on |
 | crude | a part drawn from basic shapes where the real thing has a shape everyone knows, so a child would call it badly drawn: a hand that is an oval or a blob, an arm or leg that is a straight tube, a cuff that is a bar, a figure that is a lump, a shoe that is a ball |

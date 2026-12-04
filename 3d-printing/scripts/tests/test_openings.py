@@ -1,4 +1,4 @@
-"""Known-bad test for openings.py (Shower Hooks v1, printed 16 Oct 2026): a hook whose J kept the reference's
+"""Known-bad test for openings.py: a hook whose J kept the reference's
 20 mm gap and tip height on paper but had a full-round bottom and grew from 15 to 25 mm wide, so towels only
 just fit. Run with run.py."""
 import subprocess

@@ -32,10 +32,10 @@ Method:
 3. Go region by region through the zoom, the render, the overlay and the close-ups.
    Follow each rod end to end in the reference, then in the model.
 4. For each information flag, look at it in the pictures. Say what it is in the design's
-   terms ("F4: the left bat's wing tip is missing"), or that it's background (a shadow,
+   terms ("F4: the left bird's wing tip is missing"), or that it's background (a shadow,
    the edge of something in front of the part). Then judge it: does it change how the
    element looks at arm's length, or lose a detail that matters (an eye's white, a
-   letter)? Most small differences on loose art (a ghost's tail 1 mm shorter, a thin
+   letter)? Most small differences on loose art (a bird's tail 1 mm shorter, a thin
    ear tip that won't print) don't.
 
 Your own findings are about appearance, which the measurements can't judge:

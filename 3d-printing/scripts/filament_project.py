@@ -7,11 +7,11 @@ depth you built. Painted faces (bambu-studio-ai build_project) only colour the o
     from filament_project import man, tm, union, shell, write_project, check_parts
     parts = [('orange', 3, orange_solid), ('glow', 6, glow_solid), ...]   # (name, slot, Manifold)
     print(check_parts(parts))            # raises on overlaps, a split first layer or a colour flush on another
-    write_project('accepted.3mf', 'out_unsliced.3mf', parts, 'Black Cat v2',
+    write_project('accepted.3mf', 'out_unsliced.3mf', parts, 'Owl Surround v2',
                   solid_infill={'orange', 'glow'}, tower_xy=(298, 280))
 
 The template is a Bambu Studio project for the target printer (the accepted previous version,
-or any H2C job the user saved). Its settings, filament slots and layer pauses are kept; its
+or any job the user saved for that printer). Its settings, filament slots and layer pauses are kept; its
 meshes, slice and thumbnails are dropped, so slice the output afresh (slice_project.py).
 Parts are placed in bed coordinates, the same frame as the template's build item.
 """
@@ -59,8 +59,8 @@ def shell(value, depth):
 def flush_tops(parts, tol=.005, min_mm2=.5):
     """Flat tops of two colours that meet at the same height: one colour carrying on the other's flat
     surface with no step between them. On relief this is almost always a defect: an element's colour
-    claimed a rim of the surface it lies on (Vampire Coffin v2's green 'bleed' beside the fingers, 15 Oct
-    2026). Returns [{'colours', 'z', 'mm2': {colour: flat area touching the other}}] for pairs where the
+    claimed a rim of the surface it lies on (a green 'bleed' beside
+    the fingers). Returns [{'colours', 'z', 'mm2': {colour: flat area touching the other}}] for pairs where the
     smaller side exceeds min_mm2. A flat inlay that is meant to be flush is passed to check_parts as
     allow_flush."""
     levels = {}
@@ -204,7 +204,7 @@ def write_project(template, path, parts, title, solid_infill=(), tower_xy=None, 
             z.writestr(n, b)
 
 
-PLATE_GAP = 0.2     # Bambu Studio lays plates 1.2 bed sizes apart: plate 2 of a saved H2C project sits 396 mm right
+PLATE_GAP = 0.2     # Bambu Studio lays plates 1.2 bed sizes apart: plate 2 of a saved 330 mm-bed project sits 396 mm right
 RELS = 'http://schemas.openxmlformats.org/package/2006/relationships'
 MODEL_REL = 'http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel'
 
@@ -227,7 +227,7 @@ def trim_filaments(settings, total, keep):
     (a 21-slot template otherwise leaves 15 unused filaments in a 6-colour file). Per-filament lists are total, 2, 3 or 4 x total
     long, filament-major (per nozzle variant, or load/unload pairs); flush_volumes_matrix is one total x total block per nozzle;
     the per-preset lists are process, each filament, printer (left at the template's length with one filament kept, they crash
-    the slicer CLI: exit 5, no result.json; reindeer cookie cutter, 23 Nov 2026).
+    the slicer CLI: exit 5, no result.json).
     Left alone when total <= 4: a per-nozzle or per-variant list (2 or 4 long) could then pass for a per-filament one."""
     if keep >= total or total <= 4:
         return settings
@@ -327,7 +327,7 @@ def write_objects(template, path, objects, title, solid_infill=(), tower_xy=None
                 plate.remove(node)
             elif node.get('key') in ('filament_maps', 'limit_filament_maps') and len(node.get('value', '').split()) == filaments:
                 node.set('value', ' '.join(node.get('value').split()[:len(settings['filament_colour'])]))
-        # named after what is on it: the template's plate name is another project's (a Halloween label on Santa)
+        # named after what is on it: the template's plate name is another project's
         plate.insert(0, ET.Element('metadata', {'key': 'plater_name', 'value': ', '.join(o['name'] for o in objects if o['plate'] == p)}))
         plate.insert(0, ET.Element('metadata', {'key': 'plater_id', 'value': str(p)}))
         for obj, gid in zip(objects, gids):

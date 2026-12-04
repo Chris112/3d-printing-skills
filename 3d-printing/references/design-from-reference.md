@@ -119,8 +119,8 @@ overlay in step 5 answers that exactly. Run it on a first rough build early.
 - **Smooth a low-resolution trace geometrically before it becomes geometry.** A small reference
   (a 400 px character at 0.25 mm per pixel) has 1-2 px lines with little anti-aliasing, so its
   one-pixel steps print as a visible wobble along long shallow edges and the top of a mouth, and
-  upsampling the image (bicubic) or a light 0.2 mm blur leaves the steps. What worked (Pikachu,
-  11 Oct 2026): blur the silhouette mask with sigma 0.5 mm, then blur every colour-class indicator
+  upsampling the image (bicubic) or a light 0.2 mm blur leaves the steps. What worked:
+  blur the silhouette mask with sigma 0.5 mm, then blur every colour-class indicator
   with sigma 0.4 mm and take the argmax, so there are no gaps between colours and 1 mm lines survive.
   Drop details that merge into blobs once widened to 1 mm (toe lines about 0.5 mm apart). Before the
   first render, look at a zoomed crop of the trace on a long shallow edge, and run a thin-feature check
@@ -227,9 +227,9 @@ is whatever elements occupy that area in the reference. It isn't the area itself
   review round and adds something the user then has to ask you to remove.
 - Say back what you changed in the user's terms, element by element, so a misreading
   shows up in your reply instead of in their next review.
-- **If the fix lands in code other designs import** (a shared motif such as the pumpkin face
+- **If the fix lands in code other designs import** (a shared motif such as a face
   in a collection's `motifs.py`), name those designs and ask in one line: "This face comes
-  from the shared pumpkin motif; Black Cat and Cauldron use it too. Change this design only,
+  from the shared face motif; the Owl and Fox designs use it too. Change this design only,
   or those as well?" Default to this design only: copy the motif into its own build before
   changing it. Never change another design without a yes. Decisions about one design don't
   carry over to the others otherwise.
