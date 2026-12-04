@@ -56,8 +56,11 @@ a web fan) is its own small `verify_<thing>.py` there.
                       "waive": {"hairline_gaps": "reason the user accepted this finding"}},
     "not_verified": ["physical fit", "physical opacity of yellow", "printed surface quality"]}
    ```
-   `reference_art` is optional (a rebuild of accepted art). `"frame": "artwork"` says the fit and the
-   witnesses are in artwork mm (x right, y down the wall), converted to the bed with `build.json`'s
+   In `fit`, only `height_mm` is required. The opening and flange keys describe a part that fits
+   round something (a surround); a design with no opening (a name plate, a plaque) leaves them out,
+   and its own fit features (screw holes, an outline) get a `source/verify_<thing>.py` that it runs
+   on the export and the slice. `reference_art` is optional (a rebuild of accepted art).
+   `"frame": "artwork"` says the fit and the witnesses are in artwork mm (x right, y down the wall), converted to the bed with `build.json`'s
    `bed_center_xy_mm` (bed = (cx + y, cy + x)); `"bed"` takes slicer coordinates as they are.
 
 3. **Build the shapes** in `build.py` with `relief_geometry` (`sweep` rods, `cap` domes, `rr` rounded
@@ -97,7 +100,7 @@ a web fan) is its own small `verify_<thing>.py` there.
    | Step | Proves | Output |
    |---|---|---|
    | build | `build.py` ran and `check_parts` passed | `development/<name>_H2C_unsliced.3mf`, `build.json` |
-   | verify_intent | fit and flange at every layer, columns on the bed, tower requested, heights and colours vs the reference art | `exported_intent.json` |
+   | verify_intent | opening and flange at every layer (when the contract has them), columns on the bed, tower requested, heights and colours vs the reference art | `exported_intent.json` |
    | relief_checks | no grooves (a cut face beside an element), colour islands, hairline gaps or flush tops (a colour lying flat on a neighbour's top; `allow_flush` lists colour pairs meant to be flush) on the file itself, so a design with its own painter cannot ship the rim; thin features listed as information; a waived finding is recorded, not hidden | `exported_relief_checks.json` |
    | surface_health | closed topology, no collapsed triangles or folds per colour part | `exported_surface_health.json` |
    | slice | Bambu Studio sliced with the embedded settings, tower present | `development/<name>_H2C_candidate.3mf`, `slice/` |

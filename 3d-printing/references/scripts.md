@@ -21,7 +21,7 @@ known-bad case when you fix a checker.
 | Script | Does |
 |---|---|
 | rebuild.py | build → verify_intent → relief_checks → surface_health → slice → precision → all three again on the slice → gcode_witness [→ facets] → handover.json, one PASS/FAIL line per step |
-| verify_intent.py | the design's `contract.json` on an actual 3MF: fit and flange at every layer, columns on the bed, tower requested, heights and colours vs reference art |
+| verify_intent.py | the design's `contract.json` on an actual 3MF: opening and flange at every layer (when the contract has them), columns on the bed, tower requested, heights and colours vs reference art |
 | relief_checks.py | grooves round an element's low edge, colour islands, hairline gaps and a colour flush on a neighbour's flat top (`--allow-flush A:B` for a deliberate inlay), on the file; names the Painter step each sits in |
 | slice_project.py | slice a project keeping its embedded settings and pauses; keeps logs; fails on a multi-colour slice without a tower |
 | plate_check.py | the plate setup of any project (the user's saves too): one body per object, each object on its plate's bed |

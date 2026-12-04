@@ -41,7 +41,7 @@ step ends when its criterion is met, and the criterion is what the hand-over rep
    fit dimension measured, nominal or estimated; anything not measured gets a test piece or a
    question (print-geometry.md, "Test pieces"). Relief designs put it in `source/contract.json`
    with G-code witnesses in every light colour, under each small detail on another colour, and on
-   the flange. *Done when:* every fit number carries its label and every witness is placed.
+   the flange when there is one. *Done when:* every fit number carries its label and every witness is placed.
 
 3. **Build from the numbers.** Modelling from a picture: calibrate it to mm, inventory every
    element, measure widths and positions, build each element the way the reference is built

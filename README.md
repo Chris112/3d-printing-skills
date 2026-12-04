@@ -53,3 +53,7 @@ The earlier version shipped a second skill, `print-critique`, and bash launchers
 now part of `3d-printing` (`references/critique.md`), so delete the old `print-critique` folder
 from your skills folder, and run scripts with `python scripts/run.py` instead of
 `bash scripts/run.sh`.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
