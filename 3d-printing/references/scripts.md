@@ -1,12 +1,20 @@
 # Script catalogue
 
-Run them with `bash scripts/run.sh <script.py> [args]` (the skill's Python environment; the
-slicing scripts call `bambu-studio.exe`). Every script has `--help`, which is the authority on its
-arguments. Run Blender scripts with `bash scripts/blender.sh`.
+Run them with `python scripts/run.py <script.py> [args]`: the skill's Python environment, on
+Windows, macOS or Linux. Every script has `--help`, which is the authority on its arguments. Run
+Blender scripts with `python scripts/run.py --blender <script.py> [args]`.
 
-**After changing any script, run `bash scripts/run_tests.sh`.** Checkers have shipped false passes
+**After changing any script, run `python scripts/run.py --tests`** (the tests are in
+`scripts/tests/`). Checkers have shipped false passes
 (facets.py and check_mesh.py ignored 3MF transforms); each test fails on the bug it guards. Add a
 known-bad case when you fix a checker.
+
+## Launcher
+
+| Script | Does |
+|---|---|
+| run.py | runs a script in the skill's Python environment or in headless Blender; `--tests` runs every checker's behavioural and known-bad tests; `--check` lists the tools found; `--setup-python` creates or updates the environment |
+| tools.py | finds Python, Blender, Bambu Studio and the bambu-studio-ai skill each run (environment variable, `~/.3d-printing/tools.env`, `PATH`, the usual install places); nothing is stored |
 
 ## Pipeline (multi-colour relief; colour-relief-pipeline.md)
 
@@ -42,12 +50,9 @@ known-bad case when you fix a checker.
 | tilt_check.py | smallest tilt at which a drop-in lid slips past its ledge, optionally with corner pads |
 | pauses.py | `add` pauses to a Bambu project; `list` the pause layers in a sliced 3MF |
 | slice_with_pause.py | slice an STL for the user's printer with pauses, verified, print-ready |
-| prisms_to_scad.py | overlapping coloured prisms → disjoint OpenSCAD colour bands + module |
 | measure_reference.py | blob and row-span measurements of a reference image, in head units |
 | compare_reference.py | overlay of reference vs model in mm (missing / too thin / invented), zoomed crops, rod widths along lines, hairline slots |
-| critique_pack.py | the print-critique evidence pack: identical renders of model and previous version, footprint vs reference, measured changes, thin features and gaps |
+| critique_pack.py | the critique's evidence pack (critique.md): identical renders of model and previous version, footprint vs reference, measured changes, thin features and gaps |
 | colour_plan.py | flat colour plan of a print file: the critique reference once the user has accepted a version |
 | contact_sheet.py | numbered, labelled grid of images: concept galleries and critique sheets |
-| blender_closeups.py | angled, raking-light close-ups of chosen points of an STL (run with `blender.sh`) |
-| md_to_clipboard.py | a Markdown description → rendered HTML on the Windows clipboard for MakerWorld |
-| run_tests.sh | every checker's behavioural and known-bad tests |
+| blender_closeups.py | angled, raking-light close-ups of chosen points of an STL (run with `run.py --blender`) |

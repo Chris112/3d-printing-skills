@@ -1,6 +1,6 @@
 """Known-bad test for openings.py (Shower Hooks v1, printed 16 Oct 2026): a hook whose J kept the reference's
 20 mm gap and tip height on paper but had a full-round bottom and grew from 15 to 25 mm wide, so towels only
-just fit. Run with run.sh."""
+just fit. Run with run.py."""
 import subprocess
 import sys
 import tempfile
@@ -9,7 +9,7 @@ from pathlib import Path
 import manifold3d as m3
 import trimesh
 
-here = Path(__file__).parent
+here = Path(__file__).parent.parent
 
 
 def stl(cs, path, rotate=0, depth=15):

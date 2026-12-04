@@ -111,7 +111,7 @@ Pauses live in the project as `Metadata/custom_gcode_per_layer.xml`.
   check the saved `enable_prime_tower` is 1, the plate G-code has `; FEATURE: Prime
   tower` blocks, and the tower sits on the bed inside the multi-colour area without
   conflicting with the part. A one-filament print needs no tower; don't force one.
-- Hand over the one H2C project (makerworld-upload.md, "Print files to make"). Anyone on
+- Hand over the one project for the user's printer. Anyone on
   another printer selects theirs in Bambu Studio, maps the AMS colours and
   slices. If the file has pauses, ask them to check the pause marker on the layer
   slider: whether it survives a printer switch hasn't been verified. Give the manual

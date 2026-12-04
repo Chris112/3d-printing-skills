@@ -1,9 +1,18 @@
----
-name: print-critique
-description: Use before showing the user any render, screenshot or model of a 3D-print design drawn from a reference image or character art (scrollwork, ironwork, vines, surrounds, multi-colour character lids), or a print file built from a concept render the user approved, and whenever the user asks to critique, audit, inspect or review a print design against its reference, or says it still doesn't look like the reference.
----
+# Critique: a fresh critic before the user sees it
 
-# Print critique
+Read this before showing the user any render, screenshot or model of a design drawn from a
+reference image or character art, or a print file built from a concept render they approved, and
+whenever they ask to critique, audit or review a design against its reference or say it still
+doesn't look like the reference.
+
+## Contents
+- Overview
+- The loop
+- Running a fresh reviewer
+- After the print
+- Hand-over format
+- Severity
+- Common mistakes
 
 ## Overview
 
@@ -13,7 +22,7 @@ complaint per review round. A fresh critic that never saw the build compares the
 reference and the model and finds those problems first. **The builder never grades its
 own work.**
 
-Use with 3d-printing (design-from-reference.md, character-art.md). Not for plain
+Use with design-from-reference.md and character-art.md. Not for plain
 parametric parts with no reference (use verification.md). Concept galleries have nothing
 to match yet, so the fidelity critic doesn't run on them, but the design reviewers
 (`design-review-prompt.md`) do, on every card before the user sees the sheet
@@ -38,7 +47,7 @@ Run it before every hand-over: the first build and each revision.
    caused most of the false findings: renders that changed between rounds, overlays
    masked from shaded renders, and close-ups cropped from one image.
    ```
-   bash ~/.claude/skills/3d-printing/scripts/run.sh critique_pack.py <design>/vN/validation/critique/NN \
+   python scripts/run.py critique_pack.py <design>/vN/validation/critique/NN \
      --model print.3mf --previous accepted.3mf --reference ref.png --calib cx,cy,sx,sy \
      --request request.txt --box top=x0,y0,x1,y1 --box ... \
      [--rotate DEG] [--ref-empty empty.png] [--ignore plate=...] [--extra-reference crown=ref2.jpg]
@@ -50,7 +59,7 @@ Run it before every hand-over: the first build and each revision.
      copy of it when they accept one. Without it there's no change check.
    - **`--ignore`:** whatever sits in front of the part in the reference (a switch
      plate), plus 1 mm.
-   - **`--critical`:** where the part has to fit: the switch opening and flange, mounting
+   - **`--critical`:** where the part has to fit: an opening and flange, mounting
      holes, a lid seat. Give a rounded opening its corner radius (`opening=x0,y0,x1,y1,r`), or
      the square box corners catch the frame. Colour changes never fail a fit zone. Always
      name it: with none, nothing can fail. Only flags there fail. Art (ghosts, spiders, vines) is never
@@ -84,11 +93,11 @@ Run it before every hand-over: the first build and each revision.
    fits, so no judgement is needed. Leave the information flags alone: the critic
    decides which of them matter. A flag that is the reference's background (a shadow,
    the plate edge) means `--ignore` needs widening.
-4. **Dispatch the critic** with the Agent tool: `general-purpose`, never `fork` (a fork
-   inherits your reading). The prompt is `critic-prompt.md` with `{PACK}` filled in.
-   The critic judges appearance only.
-5. **First build, rebuild or migration: also dispatch two design reviewers** in parallel (`general-purpose`), each with
-   `design-review-prompt.md`, `{SUBJECT}` (one line: what the design shows) and `{PACK}`
+4. **Run the critic as a fresh reviewer** ("Running a fresh reviewer" below). The prompt is
+   `references/critic-prompt.md` with `{PACK}` and `{SKILL}` (this skill's folder, as a full path)
+   filled in. The critic judges appearance only.
+5. **First build, rebuild or migration: also run two design reviewers** in parallel, each a fresh
+   reviewer with `references/design-review-prompt.md`, `{SUBJECT}` (one line: what the design shows) and `{PACK}`
    set to a folder holding only `model_top.png`, the `closeup_*.png` files and `kept.txt`
    (the user's earlier "keep" answers for this design). No reference, no request: they judge the design itself, so they
    catch flaws the reference shares. A critic that matches the model to the reference can't
@@ -106,8 +115,20 @@ Run it before every hand-over: the first build and each revision.
 7. **Repeat with the next NN** until `checks.md` and the critic show no blocking
    findings, for at most 3 rounds. Then hand over with whatever remains listed.
 
-If no subagent tool exists, run the critic prompt yourself and make the hand-over's
-first line `⚠️ Self-critique: no fresh critic available`.
+## Running a fresh reviewer
+
+A reviewer is useful only if it starts with none of your context: no build script, no notes, no
+earlier turns. It needs to read image files, so it must be a model that can see pictures. Use the
+first of these your agent offers:
+
+1. **A subagent tool** (Claude Code's Agent tool, or your agent's equivalent). Start a new
+   general-purpose agent with the prompt file's text. Never one that inherits this conversation
+   (a "fork"): it shares your reading and finds nothing new.
+2. **A separate headless run of your agent's own command line** (for example `claude -p` or
+   `codex exec`), started in the pack folder with the prompt file's text and read access to the
+   pack. Save its answer beside the pack.
+3. **Neither exists:** run the prompt yourself and make the hand-over's first line
+   `⚠️ Self-critique: no fresh critic available`.
 
 ## After the print
 
@@ -116,7 +137,7 @@ photo), ask what they saw on it and record it in the design's `validation/printe
 file's SHA-256 from `handover.json`, the photo filename, what was seen, which element, what fixed it.
 Then make the lesson durable: a defect the checks and critic both passed (the cut-out grooves on
 Halloween v2, the colour rim on Vampire Coffin) becomes a build-failing check with a known-bad test
-in the 3d-printing skill (verification.md, "Printed results"), and one row in its Common mistakes.
+(verification.md, "Printed results"), and one row in SKILL.md's Common mistakes.
 Memory notes vanish outside the project folder; a check runs every build.
 
 ## Hand-over format

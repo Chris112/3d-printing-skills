@@ -1,6 +1,6 @@
 """Known-bad test for the plate setup (Shower Hooks v1, 16 Oct 2026): every part written into one object made the
 user regroup the project by hand. write_project with objects must give one object per piece, each on its plate,
-and plate_check must fail the old one-object form when it holds separate pieces. Run with run.sh."""
+and plate_check must fail the old one-object form when it holds separate pieces. Run with run.py."""
 import json
 import re
 import tempfile

@@ -1,4 +1,4 @@
-"""Behavioral checks for exported surface health; run with the skill's run.sh."""
+"""Behavioral checks for exported surface health; run with the skill's run.py."""
 import tempfile
 from pathlib import Path
 import zipfile

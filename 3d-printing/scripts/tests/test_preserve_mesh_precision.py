@@ -1,4 +1,4 @@
-"""Known-bad checks for preserve_mesh_precision.py; run with the skill's run.sh."""
+"""Known-bad checks for preserve_mesh_precision.py; run with the skill's run.py."""
 import tempfile
 import zipfile
 from pathlib import Path

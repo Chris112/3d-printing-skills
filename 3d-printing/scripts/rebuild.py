@@ -1,6 +1,6 @@
 """Rebuild, slice and verify a multi-colour relief design from its source, and record the hand-over.
 
-    bash scripts/run.sh rebuild.py <design-dir> [--write-root] [--facets] [--from STEP] [--critique NN]
+    python scripts/run.py rebuild.py <design-dir> [--write-root] [--facets] [--from STEP] [--critique NN]
 
 The design supplies source/build.py (writes development/<name>_H2C_unsliced.3mf and
 validation/build.json) and source/contract.json (name, title, fit, reference art, witnesses, allowed

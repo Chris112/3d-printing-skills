@@ -3,7 +3,7 @@ layer, every colour standing on the bed as one connected first layer, the prime 
 when the contract names reference art, the top heights and colours against it outside the areas the
 build declared as intentional changes.
 
-    bash scripts/run.sh verify_intent.py <design-dir> file.3mf report.json [--debug image.png]
+    python scripts/run.py verify_intent.py <design-dir> file.3mf report.json [--debug image.png]
 
 Reads <design-dir>/source/contract.json:
     "fit": {"opening_mm": [w, h, r], "flange_inner_mm": [w, h, r], "flange_thickness_mm": 0.2,

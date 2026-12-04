@@ -80,7 +80,6 @@ Surround, October 2026). The printed Eevee surround was built the same way, and
 | Toolkit | Setting |
 |---|---|
 | Python + manifold3d | Circles and round offsets: `CrossSection.circle(r, segs(r))` and `offset(d, JoinType.Round, 2.0, segs(d))`, with `segs(r) = max(16, ceil(pi / acos(1 - 0.003 / r)))`. Flatten each cubic Bézier into `ceil(control-hull length / 0.12)` pieces. |
-| OpenSCAD | `$fa = 1; $fs = 0.15;` once at the top. Never set a global `$fn`. |
 | Blender | Sample curves by arc length, one point per 0.12 mm, not a fixed number per span. For curve objects, raise `resolution_u` until `facets.py` passes. |
 
 - Measure in millimetres at print scale. A trace drawn in pixels and scaled by 0.12
@@ -288,6 +287,28 @@ showed the magnet through it. Any cutaway test piece must also drop by a grid mu
 - Recompute the lid plate, seat height and pause heights whenever magnet thickness
   changes. Nothing else should need to move.
 
+## Springs and bearings
+
+Use what the user has (the profile, "Hardware on hand") before choosing a size to buy.
+
+- **Springs from an assortment case** usually come with only outside diameter and free length:
+  no wire diameter, inside diameter, rate or solid height. Measure with calipers before designing
+  a tight fit.
+- **Bore for a compression spring:** OD + 0.5 mm, deeper than the solid height so
+  the coils bottom out on the spring, not on the plastic. Estimate solid height as
+  wire diameter × total coils (measure both).
+- **Guide pin inside a spring:** the measured ID − 0.5 mm. Print the pin vertically
+  or it will snap along its layers.
+- **Travel:** design for at most about 60 % of (free length − solid height), so the
+  spring isn't run solid every time and keeps its force.
+- **Extension spring anchors:** a printed post or a hole about 1 mm bigger than the
+  wire, with ≥ 2 mm of plastic around it. Hooks pull out of thin walls along the layer lines.
+- **Strength:** untested. Before relying on a spring to lift or close something, make
+  a quick test piece (bore plus plunger) and feel the force.
+- **608ZZ bearing** (8 mm bore × 22 mm OD × 7 mm wide): a printed seat of 22.1–22.2 mm for a
+  press fit (test first, PLA varies) and a printed axle of 7.8–7.9 mm. About 12 g of steel each,
+  which is what gives a spinner its momentum.
+
 ## Test pieces
 
 **Label every fit-critical dimension by its source before building:** *measured* (calipers on
@@ -348,7 +369,17 @@ For squishy parts (grips, bumpers, feet) in the user's TPU 90A or 95A HF. Resear
   that, the thin skin does all the work, and tears or lets the hard part press through.
 - **Apply per part in Bambu Studio** (or re-slice), then save over the sliced 3MF in
   the release folder so a reprint matches what was printed.
-- Interference fits in soft TPU: see the measured bore in hardware-inventory.md.
+- **Interference fits (measured):** soft TPU stretches over a bar, so make short test rings
+  (several bores, told apart by height) before the full part. TPU 90A at 0.2 mm layers, a 21.4 mm
+  bore on a 22.08 mm steel bar (0.68 mm interference) pushes on by hand and sits snug. Full
+  88 mm-deep grips at 21.4 (0.68) and 21.2 (0.88) both pushed on but slipped under a kid's twist,
+  so both were glued. **Glue TPU grips on smooth bars:** hairspray didn't hold; superglue on the
+  bar did. Interference alone doesn't hold them.
+- **Handling:** dry TPU before printing and keep it below about 20 % RH (wet TPU strings and
+  bubbles). On a printer that feeds TPU from an external spool there are no automatic colour
+  changes: a second colour means a pause and a manual spool swap. For parts left in the sun
+  prefer black, whose carbon-black pigment protects against UV; white TPU yellows and weakens
+  faster.
 
 Sources: PMC12526991 (TPU infill density vs hardness); MakerWorld grips 2816143 and
 2939452; BCN3D "stretch the flexibility of your parts"; ColorFabb varioShore infill notes.

@@ -10,16 +10,14 @@ multi-colour projects get pauses with `pauses.py add` and are re-sliced in Bambu
 Studio by the user.)
 
 The first slice runs the bambu-studio-ai skill's slice.py (found beside this skill, or in
-BAMBU_STUDIO_AI); the re-slice calls bambu-studio.exe (BAMBU_STUDIO_CLI overrides its path). On
+BAMBU_STUDIO_AI); the re-slice calls Bambu Studio's command line (BAMBU_STUDIO_CLI overrides it). On
 failure the work folder (slice-pause-*) is kept beside the output with the slicer's logs.
 """
 from pathlib import Path
-import argparse, json, os, subprocess, sys, tempfile, shutil, zipfile
+import argparse, json, subprocess, sys, tempfile, shutil, zipfile
 sys.path.insert(0, str(Path(__file__).parent))
 from pauses import pause_xml, gcode_pauses
-
-BAMBU = os.environ.get('BAMBU_STUDIO_CLI', r'C:\Program Files\Bambu Studio\bambu-studio.exe')
-BAMBU_AI = Path(os.environ.get('BAMBU_STUDIO_AI', Path(__file__).resolve().parents[2] / 'bambu-studio-ai'))   # the skill folder
+import tools
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -28,8 +26,11 @@ ap.add_argument('--z', type=float, action='append', required=True)
 ap.add_argument('--printer', default='H2C'); ap.add_argument('--material', default='PLA')
 a = ap.parse_args()
 out = Path(a.out)
-if not (BAMBU_AI / 'scripts/slice.py').exists():
-    raise SystemExit(f'bambu-studio-ai skill not found: {BAMBU_AI}. Install it (references/setup.md) or set BAMBU_STUDIO_AI.')
+BAMBU, BAMBU_AI = tools.bambu_studio(), tools.bambu_studio_ai()
+if not BAMBU_AI:
+    raise SystemExit('The bambu-studio-ai skill was not found. Install it (references/setup.md) or set BAMBU_STUDIO_AI.')
+if not BAMBU:
+    raise SystemExit('Bambu Studio was not found. Install it (references/setup.md) or set BAMBU_STUDIO_CLI.')
 work = Path(tempfile.mkdtemp(prefix='slice-pause-', dir=out.parent))
 ok = False
 try:
@@ -43,7 +44,7 @@ try:
         for n in src.namelist():
             if '.gcode' not in n: dst.writestr(n, src.read(n))
         dst.writestr('Metadata/custom_gcode_per_layer.xml', pause_xml(a.z, 'Insert magnets, marked side up', False))
-    p = subprocess.run([BAMBU, '--slice', '0', '--outputdir', str(work.resolve()), '--export-3mf', 'final.3mf', str(project.resolve())],
+    p = subprocess.run([*BAMBU, '--slice', '0', '--outputdir', str(work.resolve()), '--export-3mf', 'final.3mf', str(project.resolve())],
                        cwd=work, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
     (work / 'reslice.log').write_text(p.stdout + p.stderr, encoding='utf-8')
     if not (work / 'result.json').exists():

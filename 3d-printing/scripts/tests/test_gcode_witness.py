@@ -1,4 +1,4 @@
-"""Known-bad checks for gcode_witness.py; run with the skill's run.sh."""
+"""Known-bad checks for gcode_witness.py; run with the skill's run.py."""
 import json
 import subprocess
 import sys
@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-here = Path(__file__).parent
+here = Path(__file__).parent.parent
 YELLOW, BLACK = '#FFD21F', '#1C1C1E'
 
 

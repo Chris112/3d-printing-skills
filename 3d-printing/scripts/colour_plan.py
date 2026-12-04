@@ -1,6 +1,6 @@
 """Flat colour plan of a print file: the shadow-free reference for a critique pack.
 
-    bash scripts/run.sh colour_plan.py accepted.3mf OUT_DIR [--rotate DEG] [--shift dx,dy]
+    python scripts/run.py colour_plan.py accepted.3mf OUT_DIR [--rotate DEG] [--shift dx,dy]
 
 Use it when the reference is your own earlier version (a v1 -> v2 rebuild, or the version the
 user last accepted): the plan shows each pixel's top colour as the slicer prints it (sections

@@ -33,7 +33,7 @@ def write_3mf(path, parts):
 def run(parts, *extra):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / 'part.3mf'; write_3mf(f, parts)
-        return subprocess.run([sys.executable, Path(__file__).parent / 'relief_checks.py', f, *extra], capture_output=True, text=True)
+        return subprocess.run([sys.executable, Path(__file__).parent.parent / 'relief_checks.py', f, *extra], capture_output=True, text=True)
 
 
 bad = run([('darkgreen', hill - column), ('green', claimed)])

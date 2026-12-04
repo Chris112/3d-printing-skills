@@ -32,7 +32,7 @@ matter (a colour logo on a flat tag), checked with `gcode_witness.py` (painted-f
 ```
 
 `build.py` imports the skill's modules (`relief_geometry`, `relief_paint`, `filament_project`,
-`surface_health`; `run.sh` puts them on the import path); nothing shared is copied into `source/`. A design-specific check (a corner join,
+`surface_health`; `run.py` puts them on the import path); nothing shared is copied into `source/`. A design-specific check (a corner join,
 a web fan) is its own small `verify_<thing>.py` there.
 
 ## The steps
@@ -92,7 +92,7 @@ a web fan) is its own small `verify_<thing>.py` there.
    and `paths.intentional_changes` (the areas this round changed on purpose, left out of the
    reference-art comparison).
 
-5. **Run the pipeline:** `bash scripts/run.sh rebuild.py <design-dir>` (3 to 10 minutes; run it in the
+5. **Run the pipeline:** `python scripts/run.py rebuild.py <design-dir>` (3 to 10 minutes; run it in the
    background and read `validation/rebuild/<step>.log` on a failure):
    | Step | Proves | Output |
    |---|---|---|
@@ -113,12 +113,12 @@ a web fan) is its own small `verify_<thing>.py` there.
    step passed (a witness edit, a re-slice). A check that fails names the element (`elements` in the
    cluster) when the build recorded Painter steps: fix that element in `build.py`, not the mesh.
 
-6. **Review** (print-critique): the reference is `colour_plan.py` of the accepted version (not the
+6. **Review** (critique.md): the reference is `colour_plan.py` of the accepted version (not the
    original concept, once the user has accepted changes), boxes over every region, `--critical
    opening=x0,y0,x1,y1,r` with the opening's real corner radius, `--changed` for this round's requested
    areas, `--previous` the accepted file. Run the design review on the first build and after a migration.
    Box every face, hand and focal feature so its close-up reaches the reviewers: a same-colour seam, a
-   lump or a shape that reads as the wrong thing is blocking (print-critique, "Severity").
+   lump or a shape that reads as the wrong thing is blocking (critique.md, "Severity").
 
 7. **Hand over:** `handover.json` from step 5, then `PRINT_README.txt`, then open the file in Bambu
    Studio (`bambu.py open`). Say what was not verified. After the print, ask what the user saw and

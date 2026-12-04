@@ -1,6 +1,6 @@
 """Colour-depth witnesses and prime-tower placement, read from a sliced project's actual G-code.
 
-    bash scripts/run.sh gcode_witness.py sliced_H2C.3mf witnesses.json --out validation/gcode_witness.json
+    python scripts/run.py gcode_witness.py sliced_H2C.3mf witnesses.json --out validation/gcode_witness.json
 
 witnesses.json, in bed mm (the slicer's coordinates):
     [{"label": "moon", "bed_xy": [152.8, 87.3], "only": "#F3E7B0", "top_mm": 4.0}, ...]

@@ -1,4 +1,4 @@
-"""Behavioral checks for critique_pack.raster; run with the skill's run.sh."""
+"""Behavioral checks for critique_pack.raster; run with the skill's run.py."""
 import numpy as np
 from critique_pack import Grid, raster, blobs
 

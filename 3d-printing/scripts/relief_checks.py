@@ -1,6 +1,6 @@
 """The defects the user has seen on printed relief, each a build-failing check on the top surface.
 
-    bash scripts/run.sh relief_checks.py unsliced.3mf --json validation/exported_relief_checks.json \\
+    python scripts/run.py relief_checks.py unsliced.3mf --json validation/exported_relief_checks.json \\
         [--allow-recess brown] [--build validation/build.json] [--res 0.1]
 
     from relief_checks import top_maps, grooves, colour_islands, hairline_gaps, attribute

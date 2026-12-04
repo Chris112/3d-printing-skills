@@ -6,7 +6,6 @@
 - Drawing in head units
 - Layering colours
 - Iterating with the user
-- Publishing characters
 
 ## Work from a reference, not memory
 
@@ -81,8 +80,3 @@ lose their interior filament allocation (painted-face-route.md); colour depth an
   it.
 - A blank name plate is the same lid without the lettering. Build it from the same
   function with `name=None`.
-
-## Publishing characters
-
-Whether the user publishes licensed characters (Disney, Pokémon) is their call, recorded in
-local-setup.md (makerworld-upload.md, step 2). Anything for sale uses original art.

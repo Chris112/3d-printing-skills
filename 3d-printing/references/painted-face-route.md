@@ -9,7 +9,8 @@ colour-relief-pipeline.md.
 ## Building the project
 
 ```python
-sys.path.insert(0, str(Path.home() / '.claude/skills/bambu-studio-ai/scripts'))   # run with run.sh
+import tools                                                    # run with run.py, which finds the skill's scripts
+sys.path.insert(0, str(tools.bambu_studio_ai() / 'scripts'))
 from bambu_studio_ai.color import build_project, read_project
 data = build_project(vertices, faces, labels, palette_hex, 'Object name')   # bytes of a .3mf
 ```
@@ -25,8 +26,8 @@ data = build_project(vertices, faces, labels, palette_hex, 'Object name')   # by
   **Assert the count.** An exact-string replace that silently missed once (the part
   height had changed) left the lid on the tower.
 - Check the result with `read_project`: labels round-trip, extents match.
-- OpenSCAD 3MF instead uses `<basematerials>` plus a per-triangle `p1`; MakerWorld
-  maps those colours to filaments. `scripts/check_mesh.py` reads both formats.
+- An OpenSCAD 3MF instead uses `<basematerials>` plus a per-triangle `p1`. `scripts/check_mesh.py`
+  reads both formats.
 
 ## Colour depth in a painted project
 

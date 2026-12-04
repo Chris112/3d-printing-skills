@@ -20,14 +20,14 @@ same helper. Generate export geometry from that source and validate conversions.
 
 ## Headless builds
 
-Run Blender headless through `bash scripts/blender.sh`. It accepts
+Run Blender headless through `python scripts/run.py --blender <script.py> [args]`. It accepts
 skill-script names or project-script paths and starts a fresh factory session.
 Make output paths explicit and create their directories.
 
 Work with `bpy.context.scene` and explicit scene/object references. Headless
 Blender has no UI window, so adapt scripts that use `bpy.context.window`, screen
 areas, or viewport operators. Persist state in a `.blend` file between processes.
-Blender's bundled Python is separate from the skill's Python environment (local-setup.md);
+Blender's bundled Python is separate from the skill's Python environment (setup.md);
 check third-party imports before reusing a script that needs them.
 
 Save the editable scene, export the print geometry, and record dimensions and

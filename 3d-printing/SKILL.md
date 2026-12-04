@@ -1,6 +1,6 @@
 ---
 name: 3d-printing
-description: "Use when designing, modelling or changing a 3D-printable object as code, such as parametric boxes, lids, enclosures, multi-colour (AMS) relief art, character or name plates, decorative or wrought-iron style surrounds modelled from a reference image, OpenSCAD or MakerWorld Customizer (Parametric Model Maker) models, Blender-scripted print parts, or magnet and insert pockets that need a print pause, or parts built around springs or other hardware on hand. Also use for a print report (what came out, flaws seen on the part: record it, step 7) and for a redesign after a print (lid falls in, ledge curled, overhang strands, art looks wrong). Use alongside bambu-studio-ai, which finds, slices, opens and monitors prints."
+description: "Use when designing, modelling or changing a 3D-printable object as code, such as parametric boxes, lids, enclosures, multi-colour (AMS) relief art, character or name plates, decorative or wrought-iron style surrounds modelled from a reference image, Blender-scripted print parts, or magnet and insert pockets that need a print pause, or parts built around springs or other hardware on hand. Also use for a print report (what came out, flaws seen on the part: record it, step 7) and for a redesign after a print (lid falls in, ledge curled, overhang strands, art looks wrong). Also use before showing the user any render or model of a design drawn from a reference image or character art, and whenever they ask to critique, audit or review a print design against its reference or say it still doesn't look like the reference (the critique, step 5). Use alongside bambu-studio-ai, which finds, slices, opens and monitors prints."
 ---
 
 # 3D printing: designing parametric parts
@@ -11,8 +11,12 @@ are derived from it, and every step between (colour allocation, booleans, cleanu
 can quietly change the shape. So say what must survive, and measure it on the files the user gets.
 Never overwrite a design that has been printed or approved.
 
-**First use on a machine:** when references/local-setup.md still has `not set` rows, or a script
-reports a missing tool, set up with the user first (references/setup.md).
+**Start of a job:** read the user's profile, `~/.3d-printing/profile.md` (their printer, folders,
+stock and standing decisions). It is theirs and lives outside this skill; keep it current. When it
+is missing or a script reports a missing tool, set up with the user first (references/setup.md).
+If the user would rather not install a tool now, carry on, and put every check that needed it in
+the not-verified list with that reason.
+Paths in this skill are relative to the skill's folder.
 
 ## Choose the route
 
@@ -21,7 +25,6 @@ reports a missing tool, set up with the user first (references/setup.md).
 | Plain exact solids (brackets, simple boxes, plates) | bambu-studio-ai `parametric.py` | that skill |
 | Multi-colour relief (surrounds, lids, plaques), new or rebuilt | Python + manifold3d, one solid per filament, `rebuild.py` | references/colour-relief-pipeline.md |
 | Artwork that needs Blender (sculpted or curve-object models), edits to Blender-built designs | Headless Blender scripts | references/blender-modeling.md |
-| Customisable sizes or names, or a MakerWorld listing | OpenSCAD template + Python generator | references/openscad-makerworld.md |
 
 ## The steps
 
@@ -65,11 +68,11 @@ step ends when its criterion is met, and the criterion is what the hand-over rep
    check passes or sits in the not-verified list with its reason.
 
 5. **Critique before the user sees a render.** Anything drawn from a reference, character art, or
-   a print file built from an approved concept goes through the print-critique skill (a fresh critic,
-   not your own check). Offering options or an open direction: references/concept-gallery.md.
+   a print file built from an approved concept goes through the critique (references/critique.md:
+   a fresh critic, not your own check). Offering options or an open direction: references/concept-gallery.md.
    Passing checks and a clean critic are not "ready": the user judges the coloured model up close in
    Bambu Studio. So the close-ups of every face, hand and focal feature go to the reviewers, and a
-   same-colour seam, a lump or a shape that reads as the wrong thing is blocking (print-critique,
+   same-colour seam, a lump or a shape that reads as the wrong thing is blocking (critique.md,
    "Severity"). Fix blocking findings; list the rest for the user.
    *Done when:* 0 blocking findings, or 3 rounds run with the rest listed.
 
@@ -84,39 +87,39 @@ step ends when its criterion is met, and the criterion is what the hand-over rep
    the user asks. Ask what they saw on the part and record it in `validation/printed.md`. A defect
    seen on a print becomes a build-failing check with a known-bad test (verification.md, "Printed
    results"), so the next design cannot ship it; a fit or material result goes in print-geometry.md,
-   "Fits". Then run the user's backup if local-setup.md records one.
+   "Fits". Then run the user's backup if the profile records one.
 
 ## Versions and files
 
 - **Bump the version only after the product is printed.** Until the real part (not a test piece)
-  has been printed or published, edit the current version in place. Once it has, leave it
+  has been printed, edit the current version in place. Once it has, leave it
   untouched so it can be reprinted identically; revisions go in the next version folder. A recolour
-  or a MakerWorld edition is a variant: a subfolder of the current version (`v1/makerworld/`).
+  is a variant: a subfolder of the current version (`v1/red/`).
   The rule holds per printed part: an unprinted part of a printed design (name toppers beside
   printed hooks) is redesigned in the same folder as its own print file. A complaint may come from
   the Bambu Studio view, so confirm the design itself was printed before starting vN+1.
-  Parking and deleting: references/local-setup.md.
-- **Print files to make** (the H2C file, A1 and A1 mini editions, no-AMS): references/makerworld-upload.md,
-  "Print files to make". Ask early whether the design is likely to go on MakerWorld.
+  Parking and deleting: references/conventions.md.
 - Feature sizes, fits by material, ledges, lids, notches, magnets, curve resolution, TPU: references/print-geometry.md.
   Ironing speed and flow per filament: references/ironing.md. Hardware and filament the user
-  owns: references/hardware-inventory.md. Colour depth, pauses, slicing for another printer:
-  references/multicolour-and-pauses.md. Paths, Python, CLIs and conventions on this machine:
-  references/local-setup.md. Installing the tools: references/setup.md.
+  owns: the profile. Colour depth, pauses, slicing for another printer:
+  references/multicolour-and-pauses.md. Tool gotchas and working conventions:
+  references/conventions.md. Installing the tools: references/setup.md.
 
 ## Scripts
 
-`bash scripts/run.sh <script.py> [args]` runs a skill or project script in the skill's Python
-environment, with `scripts/` on the import path; `bash scripts/blender.sh <script.py>` runs
-Blender scripts headless. Every script has `--help`; the catalogue is references/scripts.md. Import the
+`python scripts/run.py <script.py> [args]` runs a skill or project script in the skill's Python
+environment, with `scripts/` on the import path; `python scripts/run.py --blender <script.py>` runs
+Blender scripts headless. It works the same on Windows, macOS and Linux, and any Python 3.10 or later starts it
+(`python3` on macOS and Linux, `python` or `py` on Windows). It finds Python, Blender and Bambu
+Studio each run, so no path is stored; `--check` lists what it found.
+Every script has `--help`; the catalogue is references/scripts.md. Import the
 library modules (`relief_geometry`, `relief_paint`, `filament_project`, `relief_checks`) from the
 skill's `scripts/`; never copy them into a design. **After changing any script, run
-`bash scripts/run_tests.sh`**, and add a known-bad test when you fix a checker.
+`python scripts/run.py --tests`**, and add a known-bad test when you fix a checker.
 
 ## Common mistakes
 
-Symptoms seen on relief art are in colour-relief-pipeline.md, "Symptoms"; OpenSCAD traps in
-openscad-makerworld.md.
+Symptoms seen on relief art are in colour-relief-pipeline.md, "Symptoms".
 
 | Symptom | Cause | Fix |
 |---|---|---|
