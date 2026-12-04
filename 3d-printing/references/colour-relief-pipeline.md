@@ -108,13 +108,14 @@ a web fan) is its own small `verify_<thing>.py` there.
    | verify_intent_sliced, surface_health_sliced, relief_checks_sliced | the same on the sliced file | `sliced_*.json` |
    | gcode_witness | one filament from the bed to its top at every witness; tower placed and clear. It reads the first plate's G-code, so keep the witnessed piece on plate 1; with more plates the hand-over lists the others as not verified | `gcode_witness.json` |
    | facets (`--facets`) | advisory: runs of flats standing in for curves | `facets.txt` |
-   | handover | every check's result, the file's SHA-256, the estimate and warnings over all plates, the not-verified list. Refused when a check has no passing record for the export and slice as they are now; exit 1 when a check failed | `handover.json` |
+   | handover | every check's result, the file's SHA-256, the estimate and warnings over all plates, the not-verified list. Refused when a check has no passing record for the export, slice and contract as they are now; exit 1 when a check failed | `handover.json` |
 
    The slice stays in `development/` as evidence. The hand-over is the checked export, unsliced:
    `--write-root` copies it to the root as `<name>_H2C.3mf` once every check passes. The user re-saves
    root files in Bambu Studio, so pass it only when they say the root can be replaced. `--from slice` resumes after an earlier
-   step passed (a witness edit, a re-slice). Each step's record names the files it ran on, so once the
-   export changes, the hand-over is refused until its checks have run again. A check that fails names the element (`elements` in the
+   step passed (a re-slice). Each step's record names the export, slice, contract and build report it
+   ran on, so once one of them changes, the hand-over is refused until the checks have run on it:
+   after editing the contract (a witness, a waiver), `--from plate_check` reruns them all without the build. A check that fails names the element (`elements` in the
    cluster) when the build recorded Painter steps: fix that element in `build.py`, not the mesh.
 
 6. **Review** (critique.md): the reference is `colour_plan.py` of the accepted version (not the

@@ -14,10 +14,11 @@ the checked export, unsliced (the user slices it): --write-root copies it to the
 once every check passes (the user re-saves root files in Bambu Studio; replace one only when they say so).
 Each step's output is kept in validation/rebuild/<step>.log and one PASS/FAIL line is printed; the
 run stops at the first failure. facets.py takes minutes and is advisory, so it runs only with --facets.
---from STEP resumes after an earlier step passed (for example --from slice after editing a witness).
-Each step's record (validation/rebuild/steps.json) names the export and the slice it ran on: the
-hand-over is refused when a check has no passing record for the files as they are now, and exits 1
-when a check failed. Either way the root file is left alone.
+--from STEP resumes after an earlier step passed (for example --from slice to slice again).
+Each step's record (validation/rebuild/steps.json) names the export, the slice, the contract and
+the build report it ran on: the hand-over is refused when a check has no passing record for those
+files as they are now (after editing the contract, --from plate_check reruns every check without
+the build), and exits 1 when a check failed. Either way the root file is left alone.
 """
 import argparse
 import hashlib
@@ -26,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -51,13 +53,23 @@ class Rebuild:
         self.state = self.logs / 'steps.json'; self.results = json.loads(self.state.read_text()) if self.state.exists() else {}
 
     def files(self):
-        """The export's and the slice's hashes as they are now: a step's record is evidence for these files only."""
-        return {k: sha(p) for k, p in (('unsliced_sha256', self.unsliced), ('sliced_sha256', self.sliced)) if p.exists()}
+        """The hashes, as they are now, of what a step's record is evidence for: the export, the slice, the
+        slice's G-code (the precision step rewrites the slice and keeps its G-code), and the contract and build
+        report the checks read."""
+        now = {k: sha(p) for k, p in (('unsliced_sha256', self.unsliced), ('sliced_sha256', self.sliced),
+                                      ('contract_sha256', self.source / 'contract.json'), ('build_sha256', self.val / 'build.json')) if p.exists()}
+        if self.sliced.exists():
+            with zipfile.ZipFile(self.sliced) as z:
+                now['gcode_sha256'] = {n: hashlib.sha256(z.read(n)).hexdigest() for n in sorted(z.namelist()) if n.endswith('.gcode')}
+        return now
 
     def current(self, step):
-        """True when the step's record is for the export (and, after slicing, the slice) as they are now."""
+        """True when the step's record is for the export, the contract and the build report as they are now, and
+        for the slice too: its G-code for the slice step, the whole file for the steps after precision."""
         was, now = self.results.get(step, {}), self.files()
-        return all(k in now and was.get(k) == now[k] for k in ['unsliced_sha256'] + ['sliced_sha256'] * (step in ON_SLICE))
+        return all(k in now and was.get(k) == now[k]
+                   for k in ['unsliced_sha256', 'contract_sha256', 'build_sha256'] + ['gcode_sha256'] * (step == 'slice')
+                   + ['sliced_sha256'] * (step in ON_SLICE))
 
     def run(self, step, cmd, cwd=None, advisory=False):
         t0 = time.time(); log = self.logs / f'{step}.log'
@@ -125,7 +137,7 @@ class Rebuild:
     def handover(self):
         missing = [s for s in CHECKS if not (self.results.get(s, {}).get('pass') and self.current(s))]
         if missing:
-            raise SystemExit(f"handover refused: no passing record of {', '.join(missing)} for the export and slice as they are now; "
+            raise SystemExit(f"handover refused: no passing record of {', '.join(missing)} for the export, slice and contract as they are now; "
                              f"rerun with --from {missing[0]}")
         load = lambda n: json.loads((self.val / n).read_text())
         sliced = load('sliced_intent.json'); gcode = load('gcode_witness.json'); relief = load('exported_relief_checks.json')
