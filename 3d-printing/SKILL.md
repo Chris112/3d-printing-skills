@@ -87,7 +87,7 @@ step ends when its criterion is met, and the criterion is what the hand-over rep
    the user asks. Ask what they saw on the part and record it in `validation/printed.md`. A defect
    seen on a print becomes a build-failing check with a known-bad test (verification.md, "Printed
    results"), so the next design cannot ship it; a fit or material result goes in print-geometry.md,
-   "Fits". Then run the user's backup if the profile records one.
+   "Fits".
 
 ## Versions and files
 
@@ -100,8 +100,7 @@ step ends when its criterion is met, and the criterion is what the hand-over rep
   the Bambu Studio view, so confirm the design itself was printed before starting vN+1.
   Parking and deleting: references/conventions.md.
 - Feature sizes, fits by material, ledges, lids, notches, magnets, curve resolution, TPU: references/print-geometry.md.
-  Ironing speed and flow per filament: references/ironing.md. Hardware and filament the user
-  owns: the profile. Colour depth, pauses, slicing for another printer:
+  Hardware and filament the user owns: the profile. Colour depth, pauses and the prime tower:
   references/multicolour-and-pauses.md. Tool gotchas and working conventions:
   references/conventions.md. Installing the tools: references/setup.md.
 

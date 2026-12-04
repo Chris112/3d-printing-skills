@@ -5,8 +5,7 @@
 Slices the STL with Bambu Studio's own profiles (bambu-studio-ai slice.py), drops
 that G-code, adds the pauses, re-slices with the project's embedded settings and
 checks every pause lands before the requested layer. Writes a print-ready sliced
-3MF. (Re-slicing an A1 colour project for another printer from the CLI fails, so
-multi-colour projects get pauses with `pauses.py add` and are re-sliced in Bambu
+3MF. (Multi-colour projects get pauses with `pauses.py add` and are sliced in Bambu
 Studio by the user.)
 
 The first slice runs the bambu-studio-ai skill's slice.py (found beside this skill, or in
@@ -14,7 +13,7 @@ BAMBU_STUDIO_AI); the re-slice calls Bambu Studio's command line (BAMBU_STUDIO_C
 failure the work folder (slice-pause-*) is kept beside the output with the slicer's logs.
 """
 from pathlib import Path
-import argparse, json, subprocess, sys, tempfile, shutil, zipfile
+import argparse, json, os, subprocess, sys, tempfile, shutil, zipfile
 sys.path.insert(0, str(Path(__file__).parent))
 from pauses import pause_xml, gcode_pauses
 import tools
@@ -35,8 +34,10 @@ work = Path(tempfile.mkdtemp(prefix='slice-pause-', dir=out.parent))
 ok = False
 try:
     first = work / 'first.3mf'
+    # slice.py finds Bambu Studio by itself, from BAMBU_STUDIO_CLI: give it the one found here, so both slices run the same program
+    env = dict(os.environ, BAMBU_STUDIO_CLI=BAMBU[0]) if len(BAMBU) == 1 else None
     p = subprocess.run([sys.executable, str(BAMBU_AI / 'scripts/slice.py'), str(Path(a.stl).resolve()), '--printer', a.printer, '--material', a.material,
-                        '-o', str(first), '--json'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
+                        '-o', str(first), '--json'], env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=900)
     (work / 'first_slice.log').write_text(p.stdout + p.stderr, encoding='utf-8')
     if p.returncode: raise SystemExit(p.stdout + p.stderr)
     project = work / 'with_pause.3mf'

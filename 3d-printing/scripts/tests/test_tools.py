@@ -49,9 +49,12 @@ with tempfile.TemporaryDirectory() as d:
     exe = touch(home / 'pf' / 'Bambu Studio' / 'bambu-studio.exe')
     assert tools.bambu_studio() == [str(exe)]
 
-    # Linux: no Windows folders are read; an AppImage in ~/Applications is found, the newest first
-    tools.SYSTEM = 'Linux'
+    # Linux: no Windows folders are read; Blender from Snap and an AppImage in ~/Applications are found, the newest first
+    # known bad: the real /snap/bin/blender was read here, so the test failed on a machine with Blender from Snap
+    tools.SYSTEM, tools.SNAP_BLENDER = 'Linux', home / 'snap' / 'bin' / 'blender'
     assert tools.blender() is None and tools.bambu_studio() is None
+    touch(tools.SNAP_BLENDER)
+    assert tools.blender() == str(tools.SNAP_BLENDER), tools.blender()
     touch(home / 'Applications' / 'Bambu_Studio_linux_ubuntu-v02.08.04.57.AppImage')
     touch(home / 'Applications' / 'BambuStudio_ubu26-v02.09.01.70-20261103000000.AppImage')   # newer Ubuntu, older version
     image = touch(home / 'Applications' / 'BambuStudio_ubu24-v02.09.02.62-20261124164959.AppImage')

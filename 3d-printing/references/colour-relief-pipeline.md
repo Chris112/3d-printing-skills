@@ -12,9 +12,6 @@ visible defects:
 | One unioned mesh with painted faces (`bambu_studio_ai.color.build_project`) on a base plate | dark filament printed under light colours: a 1 mm yellow skin over black |
 | Per-design copies of the pipeline scripts (Halloween v2, before 15 Oct 2026) | seven different `Painter` classes; a layering mode that existed in one design coloured a flat rim of the wood ("bleed"); fixes never reached the other designs |
 
-`build_project` painting is still fine for a single-body print where colour depth doesn't
-matter (a colour logo on a flat tag), checked with `gcode_witness.py` (painted-face-route.md).
-
 ## Folder layout (per design version)
 
 ```

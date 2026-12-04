@@ -127,8 +127,6 @@ Ask which printer the user has and record it. On another printer these still say
 | `gcode_witness.py --tower-area` | default `25 325 0 320` (X0 X1 Y0 Y1), the H2C's multi-colour area | pass the printer's printable area (bed sizes are in verification.md; a 256 mm bed is `0 256 0 256`) when the tower check matters, and record it in the profile's Printer row |
 | `slice_with_pause.py --printer` | default `H2C` | pass the user's model |
 | concept-gallery.md, "Before drawing" | at most 7 colours, one per hotend | one AMS holds 4, and on a single-nozzle printer every colour change purges; agree a limit with the user |
-| ironing.md | defaults read from the H2C 0.20 mm profile | read the user's profile before quoting numbers |
-| painted-face-route.md | swapping H2C settings into an A1 project | only applies when the printer is not the template's |
 
 Fit clearances, feature sizes and the checks themselves do not depend on the printer model, but
 they were measured at 0.4 mm / 0.2 mm; a different nozzle or layer height needs its own test piece
@@ -138,7 +136,7 @@ they were measured at 0.4 mm / 0.2 mm; a different nozzle or layer height needs 
 
 Copy `assets/profile-template.md` to `~/.3d-printing/profile.md` and fill in every `not set` row
 with the user: the printer, the prints folder (as a full path; create it if it does not exist),
-the template project, and their answers on backup and filament stock. A value that cannot exist
+the template project, and their answer on filament stock. A value that cannot exist
 yet (a template before Bambu Studio is installed) is recorded as pending, with what it waits for. Add magnets, springs, inserts and special filament to "Hardware on hand" as the
 user mentions them, and standing decisions to "Decisions and habits". The file belongs to the user
 and is never part of the skill, so a skill update leaves it alone.

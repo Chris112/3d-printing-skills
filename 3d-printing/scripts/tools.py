@@ -28,6 +28,7 @@ USER = Path.home()
 STATE = USER / '.3d-printing'              # venv/, profile.md and tools.env: the user's, outside the skill
 SKILL = Path(__file__).resolve().parents[1]
 FLATPAK_ID = 'com.bambulab.BambuStudio'
+SNAP_BLENDER = Path('/snap/bin/blender')
 
 
 def override(name):
@@ -70,7 +71,7 @@ def blender():
     """The Blender executable, or None."""
     usual = {'Windows': newest((program_files() / 'Blender Foundation').glob('Blender*/blender.exe')),
              'Darwin': [base / 'Blender.app/Contents/MacOS/Blender' for base in (Path('/Applications'), USER / 'Applications')],
-             'Linux': ['/snap/bin/blender']}
+             'Linux': [SNAP_BLENDER]}
     return override('THREED_BLENDER') or shutil.which('blender') or first_file(usual.get(SYSTEM, []))
 
 
