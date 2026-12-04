@@ -59,6 +59,8 @@ a web fan) is its own small `verify_<thing>.py` there.
    on the export and the slice. `reference_art` is optional (a rebuild of accepted art).
    `"frame": "artwork"` says the fit and the witnesses are in artwork mm (x right, y down the wall), converted to the bed with `build.json`'s
    `bed_center_xy_mm` (bed = (cx + y, cy + x)); `"bed"` takes slicer coordinates as they are.
+   On a printer other than the H2C, add `"tower_area": [X0, X1, Y0, Y1]` (its printable area in bed
+   mm) to `witnesses`: without it the tower check uses the H2C's multi-colour area.
 
 3. **Build the shapes** in `build.py` with `relief_geometry` (`sweep` rods, `cap` domes, `rr` rounded
    openings, `sample`/`cubic` curves cut by length) and paint them with `relief_paint.Painter`.
@@ -97,20 +99,23 @@ a web fan) is its own small `verify_<thing>.py` there.
    | Step | Proves | Output |
    |---|---|---|
    | build | `build.py` ran and `check_parts` passed | `development/<name>_H2C_unsliced.3mf`, `build.json` |
+   | plate_check | one object per physical piece, each inside its plate's bed (a deliberate kit: `"plate_check": {"allow": ["object name"]}` in the contract) | the step's log |
    | verify_intent | opening and flange at every layer (when the contract has them), columns on the bed, tower requested, heights and colours vs the reference art | `exported_intent.json` |
    | relief_checks | no grooves (a cut face beside an element), colour islands, hairline gaps or flush tops (a colour lying flat on a neighbour's top; `allow_flush` lists colour pairs meant to be flush) on the file itself, so a design with its own painter cannot ship the rim; thin features listed as information; a waived finding is recorded, not hidden | `exported_relief_checks.json` |
    | surface_health | closed topology, no collapsed triangles or folds per colour part | `exported_surface_health.json` |
-   | slice | Bambu Studio sliced with the embedded settings, tower present | `development/<name>_H2C_candidate.3mf`, `slice/` |
+   | slice | Bambu Studio sliced with the embedded settings; tower toolpaths on every plate that prints more than one filament | `development/<name>_H2C_candidate.3mf`, `slice/` |
    | precision | exact coordinates restored, G-code unchanged | `mesh_precision.json` |
    | verify_intent_sliced, surface_health_sliced, relief_checks_sliced | the same on the sliced file | `sliced_*.json` |
-   | gcode_witness | one filament from the bed to its top at every witness; tower placed and clear | `gcode_witness.json` |
+   | gcode_witness | one filament from the bed to its top at every witness; tower placed and clear. It reads the first plate's G-code, so keep the witnessed piece on plate 1; with more plates the hand-over lists the others as not verified | `gcode_witness.json` |
    | facets (`--facets`) | advisory: runs of flats standing in for curves | `facets.txt` |
-   | handover | every check's result, the file's SHA-256, the slice estimate, the not-verified list | `handover.json` |
+   | handover | every check's result, the file's SHA-256, the estimate and warnings over all plates, the not-verified list. Refused when a check has no passing record for the export, slice and contract as they are now; exit 1 when a check failed | `handover.json` |
 
    The slice stays in `development/` as evidence. The hand-over is the checked export, unsliced:
    `--write-root` copies it to the root as `<name>_H2C.3mf` once every check passes. The user re-saves
    root files in Bambu Studio, so pass it only when they say the root can be replaced. `--from slice` resumes after an earlier
-   step passed (a witness edit, a re-slice). A check that fails names the element (`elements` in the
+   step passed (a re-slice). Each step's record names the export, slice, contract and build report it
+   ran on, so once one of them changes, the hand-over is refused until the checks have run on it:
+   after editing the contract (a witness, a waiver), `--from plate_check` reruns them all without the build. A check that fails names the element (`elements` in the
    cluster) when the build recorded Painter steps: fix that element in `build.py`, not the mesh.
 
 6. **Review** (critique.md): the reference is `colour_plan.py` of the accepted version (not the
@@ -121,7 +126,8 @@ a web fan) is its own small `verify_<thing>.py` there.
    lump or a shape that reads as the wrong thing is blocking (critique.md, "Severity").
 
 7. **Hand over:** `handover.json` from step 5, then `PRINT_README.txt`, then open the file in Bambu
-   Studio (`bambu.py open`). Say what was not verified. After the print, ask what the user saw and
+   Studio: start the program `run.py --check` lists with the file as its argument, without waiting
+   for it to exit. Say what was not verified. After the print, ask what the user saw and
    record it in `validation/printed.md` (verification.md, "Printed results").
 
 ## Building from an approved concept raster

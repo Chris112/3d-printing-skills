@@ -10,25 +10,28 @@ it works with Claude Code, Codex and other agents that load skills, on Windows, 
 
 ## Get started
 
-1. Copy the `3d-printing` folder into your agent's skills folder:
+Paste this into your agent:
 
-   ```
-   git clone https://github.com/Chris112/3d-printing-skills
-   ```
+```
+Clone https://github.com/Chris112/3d-printing-skills and copy its 3d-printing folder into your skills folder. Then read references/setup.md in that copy and set the skill up with me.
+```
 
-   | Agent | Skills folder |
-   |---|---|
-   | Claude Code | `~/.claude/skills/` |
-   | Codex and others using the shared convention | `~/.agents/skills/` |
+It follows [`3d-printing/references/setup.md`](3d-printing/references/setup.md): it checks for
+Python, Bambu Studio and Blender, installs what is missing with your say-so, and writes your
+printer, folders and stock to `~/.3d-printing/profile.md`. That file is yours and sits outside the
+skill, so updating the skill never touches it.
 
-2. Start your agent and ask: **"Set up the 3d-printing skill."**
+Then ask for a print, for example: "Design a two-colour name plate that says MAX, 120 × 40 mm."
+Plain single-colour parts, such as a box with a lid, also use the separate
+[bambu-studio-ai](https://github.com/heyixuan2/bambu-studio-ai) skill; setup offers to install it.
 
-   It follows [`3d-printing/references/setup.md`](3d-printing/references/setup.md): it checks for
-   Python, Bambu Studio and Blender, installs what is missing with your say-so, and writes your
-   printer, folders and stock to `~/.3d-printing/profile.md`. That file is yours and sits outside
-   the skill, so updating the skill never touches it.
+To install by hand instead, clone the repository, copy its `3d-printing` folder into the skills
+folder, restart your agent and ask: "Set up the 3d-printing skill."
 
-3. Ask for a print, for example: "Design a box with a drop-in lid, 80 × 60 × 40 mm inside."
+| Agent | Skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex and others using the shared convention | `~/.agents/skills/` |
 
 ## What you need
 
@@ -56,4 +59,4 @@ from your skills folder, and run scripts with `python scripts/run.py` instead of
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE); a copy travels inside the `3d-printing` folder.

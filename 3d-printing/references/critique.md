@@ -136,8 +136,9 @@ The printed part is the evidence the loop exists for. When the user reports a pr
 photo), ask what they saw on it and record it in the design's `validation/printed.md`: date, the
 file's SHA-256 from `handover.json`, the photo filename, what was seen, which element, what fixed it.
 Then make the lesson durable: a defect the checks and critic both passed (the cut-out grooves on
-Halloween v2, the colour rim on Vampire Coffin) becomes a build-failing check with a known-bad test
-(verification.md, "Printed results"), and one row in SKILL.md's Common mistakes.
+Halloween v2, the colour rim on Vampire Coffin) becomes a build-failing check
+(verification.md, "Printed results": in the design's own source, or in the skill when the user
+agrees to change it).
 Memory notes vanish outside the project folder; a check runs every build.
 
 ## Hand-over format

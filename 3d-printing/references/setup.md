@@ -86,34 +86,38 @@ A separate, third-party skill (github.com/heyixuan2/bambu-studio-ai). Put it in 
 folder as this one, so the scripts find it:
 
 ```
-git clone https://github.com/heyixuan2/bambu-studio-ai <skills folder>/bambu-studio-ai
+git clone --branch v2.0.0 --depth 1 https://github.com/heyixuan2/bambu-studio-ai <skills folder>/bambu-studio-ai
 python scripts/run.py --setup-python
 python scripts/run.py <skills folder>/bambu-studio-ai/scripts/doctor.py
 ```
 
-Then follow that skill's own SKILL.md to set the printer model, and LAN status if the user wants
+v2.0.0 is the release this skill was tested with. Then follow that skill's own SKILL.md to set the printer model, and LAN status if the user wants
 it. The two skills answer the same kind of request. This one owns design as code (fitted parts,
 multi-colour relief, anything copied from a reference); bambu-studio-ai finds, generates, slices,
 opens and monitors.
 
 Its `parametric.py` leaves round shapes to manifold3d's default resolution, which is coarse (36
-sides at a 10 mm radius) and shows as facets on a print. Either pass `--segments` for each part, or
-add one line after the script's manifold3d import so automatic circles stay within 0.003 mm of
-true: `m3d.set_min_circular_angle(0.5); m3d.set_min_circular_edge_length(0.12)`. A reinstall of
-that skill loses the edit, so note it in the profile.
+sides at a 10 mm radius) and shows as facets on a print: pass `--segments` for each round part.
+Only when the user asks for a lasting fix, add one line after that script's manifold3d import so
+automatic circles stay within 0.003 mm of true:
+`m3d.set_min_circular_angle(0.5); m3d.set_min_circular_edge_length(0.12)`. A reinstall of that
+skill loses the edit, so note it in the profile.
 
 ## A template project from the user's printer
 
-The multi-colour route writes its parts into a copy of a Bambu Studio project, and takes the
-printer, process and filament settings from it (`filament_project.write_project`). Ask the user to
-make one:
+Every hand-over project is written into a copy of a Bambu Studio project the user saved, and takes
+the printer, process and filament settings from it (`filament_project.write_project`). Ask the user
+to make one for multi-colour work:
 
 1. In Bambu Studio, choose their printer, a 0.4 mm nozzle and the 0.20 mm process.
 2. Add filament slots until there are as many as the most colours they expect to print, all PLA.
 3. Turn the prime tower on, then File > Save Project As, for example
    `<prints folder>/templates/<printer>_PLA_<slots>slot.3mf`.
 
-Record the path in the profile. The first design's `rebuild.py` run then proves the chain from
+A single-material part (a box, a bracket) uses a template of its own: one slot in the material the
+user chose for it, no prime tower, saved the same way when they first need one.
+
+Record each path in the profile. The first design's `rebuild.py` run then proves the chain from
 Python through Bambu Studio on this machine.
 
 ## The user's printer
@@ -124,7 +128,7 @@ Ask which printer the user has and record it. On another printer these still say
 | Where | What it assumes | On another printer |
 |---|---|---|
 | `rebuild.py` and the references | print files are named `<name>_H2C.3mf` | the name is only a label; the settings come from the template |
-| `gcode_witness.py --tower-area` | default `25 325 0 320` (X0 X1 Y0 Y1), the H2C's multi-colour area | pass the printer's printable area (bed sizes are in verification.md; a 256 mm bed is `0 256 0 256`) when the tower check matters, and record it in the profile's Printer row |
+| `gcode_witness.py --tower-area` | default `25 325 0 320` (X0 X1 Y0 Y1), the H2C's multi-colour area | put the printer's printable area in each relief design's contract as `witnesses.tower_area` (bed sizes are in verification.md; a 256 mm bed is `[0, 256, 0, 256]`); `rebuild.py` passes it on. Record it in the profile's Printer row |
 | `slice_with_pause.py --printer` | default `H2C` | pass the user's model |
 | concept-gallery.md, "Before drawing" | at most 7 colours, one per hotend | one AMS holds 4, and on a single-nozzle printer every colour change purges; agree a limit with the user |
 
