@@ -1,9 +1,9 @@
-"""Behavioral check: check_mesh.py reads a transformed 3MF as its placed geometry; run with run.sh."""
+"""Behavioral check: check_mesh.py reads a transformed 3MF as its placed geometry; run with run.py."""
 import subprocess, sys, tempfile, zipfile
 from pathlib import Path
 import trimesh
 
-here = Path(__file__).parent
+here = Path(__file__).parent.parent
 core = 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'
 prod = 'http://schemas.microsoft.com/3dmanufacturing/production/2015/06'
 box = trimesh.creation.box((10, 20, 4))  # centred on itself, as Bambu saves parts

@@ -1,7 +1,7 @@
 """Angled close-up renders of a printable STL, to judge relief that a top-down overlay can't show
 (flat plates, lumps, stubs, what passes over what). Runs in background Blender:
 
-  bash scripts/blender.sh blender_closeups.py /path/part.stl /path/out_dir \
+  python scripts/run.py --blender blender_closeups.py /path/part.stl /path/out_dir \
       top=0,95 side=-54,10 bottom=0,-80 [--dist 0.13] [--size 900x700]
 
 Each view is name=x,y: the point to look at, in the STL's own mm. The camera sits up and to the

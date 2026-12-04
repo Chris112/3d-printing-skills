@@ -1,8 +1,8 @@
 """Tile images into one labelled contact sheet: a concept gallery, or a critique
 sheet that pairs reference crops with model crops.
 
-  bash scripts/run.sh contact_sheet.py out.png "1 Bat wings=d01.png" "2 Ghost=d02.png" ...
-  bash scripts/run.sh contact_sheet.py out.png --cols 2 \\
+  python scripts/run.py contact_sheet.py out.png "1 Bat wings=d01.png" "2 Ghost=d02.png" ...
+  python scripts/run.py contact_sheet.py out.png --cols 2 \\
       "1 top spiral: kink=zoom_top.png,overlay_top.png,closeup_top.png" ...
 
 Each item is "label=path[,path...]". Paths in one item sit side by side in one cell,

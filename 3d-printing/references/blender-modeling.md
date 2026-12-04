@@ -20,14 +20,14 @@ same helper. Generate export geometry from that source and validate conversions.
 
 ## Headless builds
 
-Run Blender headless through `bash scripts/blender.sh`. It accepts
+Run Blender headless through `python scripts/run.py --blender <script.py> [args]`. It accepts
 skill-script names or project-script paths and starts a fresh factory session.
 Make output paths explicit and create their directories.
 
 Work with `bpy.context.scene` and explicit scene/object references. Headless
 Blender has no UI window, so adapt scripts that use `bpy.context.window`, screen
 areas, or viewport operators. Persist state in a `.blend` file between processes.
-Blender's bundled Python is separate from the skill's Python environment (local-setup.md);
+Blender's bundled Python is separate from the skill's Python environment (setup.md);
 check third-party imports before reusing a script that needs them.
 
 Save the editable scene, export the print geometry, and record dimensions and
@@ -69,9 +69,9 @@ def boolean(target, other, op='UNION')                # EXACT solver, apply, del
 - **Outline backing** (a rim behind a shape, when a design calls for one): offset the closed
   outline outward by a printable line width (print-geometry.md, "Feature sizes") and extrude
   it lower than the shape.
-- **Colour:** set `material_index` on each prism's faces. The union keeps it per face, which
-  gives a painted single-body mesh (painted-face-route.md). Where a light colour must have no
-  dark filament beneath it, export one closed solid per colour (colour-relief-pipeline.md).
+- **Colour:** build one closed solid per colour, each standing on the bed
+  (colour-relief-pipeline.md). Faces painted on one unioned mesh only colour its outside, so the
+  slicer decides what prints beneath and a dark filament can end up under a light colour.
 
 ## Debugging booleans
 
@@ -104,9 +104,9 @@ names the culprit. It is almost always a self-intersecting outline:
 
 - Write binary STL directly with `struct` from `loop_triangles` in world space. That's
   version-independent and in millimetres.
-- For colour, dump `{'vertices', 'faces', 'labels' (material_index per triangle),
-  'palette' (sRGB hex from material.diffuse_color)}` to JSON. Then build a Bambu
-  project from it (painted-face-route.md).
+- For colour, write one STL per colour, then load each with trimesh, convert it with
+  `filament_project.man` and write the project with `filament_project.write_project`
+  (colour-relief-pipeline.md).
 - Record dimensions and volume after the build. Volume deltas are the quickest check
   that a change did what you meant. For example, four 6.3 × 2.2 mm pockets remove
   about 274 mm³.

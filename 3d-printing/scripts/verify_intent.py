@@ -1,13 +1,17 @@
-"""Check a design's contract on an actual 3MF (the export, then the slice): fit and flange at every
-layer, every colour standing on the bed as one connected first layer, the prime tower requested, and,
+"""Check a design's contract on an actual 3MF (the export, then the slice): the opening and flange at
+every layer when the contract has them, every colour standing on the bed as one connected first layer, the prime tower requested, and,
 when the contract names reference art, the top heights and colours against it outside the areas the
 build declared as intentional changes.
 
-    bash scripts/run.sh verify_intent.py <design-dir> file.3mf report.json [--debug image.png]
+    python scripts/run.py verify_intent.py <design-dir> file.3mf report.json [--debug image.png]
 
 Reads <design-dir>/source/contract.json:
     "fit": {"opening_mm": [w, h, r], "flange_inner_mm": [w, h, r], "flange_thickness_mm": 0.2,
             "height_mm": 6.6, "tolerance_mm": 0.01}
+            height_mm is required. The three opening and flange keys belong to a part that fits round
+            something (a surround); a design with no opening (a name plate, a plaque) leaves them out,
+            the report then says rounded_opening_clearance_pass and flange_pass are null, and its own
+            fit features (holes, an outline) are checked by a verify_<thing>.py in its source folder.
     "reference_art": {"file": "validation/reference/v1_art.npz", "downsample": 2,
                       "height_tolerance_mm": 0.3, "max_off_share": 0.01}        (optional)
     "frame": "artwork"            fit, witnesses and steps are in artwork mm (x right, y down the wall);
@@ -42,21 +46,25 @@ def verify(design, file, out, debug=None):
     parts = {n: man(m) for n, m in load_parts(file)}; whole = union(list(parts.values()))
     report = {'file': str(file), 'file_sha256': hashlib.sha256(file.read_bytes()).hexdigest(), 'contract': fit}
     failures = []
-    # Fit: nothing inside the rounded opening above the flange; the flange ring exact.
-    tol = fit.get('tolerance_mm', .01); height = fit['height_mm']; flange_t = fit['flange_thickness_mm']
-    # Artwork frame (x right, y down the wall) maps to the bed with x and y swapped: bed = (cx + y, cy + x).
-    swap = (lambda w, h, r: (h, w, r)) if contract.get('frame', 'bed') == 'artwork' else (lambda w, h, r: (w, h, r))
-    opening = rr(*swap(*fit['opening_mm'])).translate(center); inner = rr(*swap(*fit['flange_inner_mm'])).translate(center); sections = []
-    for z in np.arange(.1, height + .01, .2):
-        cs = whole.slice(float(z)); intrusion = (cs ^ opening.offset(-tol)).area()
-        if z > flange_t and intrusion >= 1e-6:
-            failures.append(f'material inside the opening at z {z:.2f}: {intrusion:.4f} mm2')
-        sections.append({'z_mm': round(float(z), 2), 'opening_material_mm2': (cs ^ opening).area(), f'past_{tol}mm_fit_budget_mm2': intrusion})
-    flange = (whole.slice(.1) ^ opening).area(); flange_ok = abs(flange - (opening - inner).area()) < .1
-    if not flange_ok:
-        failures.append(f'flange ring area {flange:.2f} mm2, expected {(opening - inner).area():.2f}')
-    report.update(rounded_opening_clearance_pass=not any('opening' in f for f in failures), flange_pass=flange_ok,
-                  flange_area_mm2=flange, fit_tolerance_mm=tol, sections=sections)
+    tol = fit.get('tolerance_mm', .01); height = fit['height_mm']
+    if 'opening_mm' in fit:
+        # Fit: nothing inside the rounded opening above the flange; the flange ring exact.
+        flange_t = fit['flange_thickness_mm']
+        # Artwork frame (x right, y down the wall) maps to the bed with x and y swapped: bed = (cx + y, cy + x).
+        swap = (lambda w, h, r: (h, w, r)) if contract.get('frame', 'bed') == 'artwork' else (lambda w, h, r: (w, h, r))
+        opening = rr(*swap(*fit['opening_mm'])).translate(center); inner = rr(*swap(*fit['flange_inner_mm'])).translate(center); sections = []
+        for z in np.arange(.1, height + .01, .2):
+            cs = whole.slice(float(z)); intrusion = (cs ^ opening.offset(-tol)).area()
+            if z > flange_t and intrusion >= 1e-6:
+                failures.append(f'material inside the opening at z {z:.2f}: {intrusion:.4f} mm2')
+            sections.append({'z_mm': round(float(z), 2), 'opening_material_mm2': (cs ^ opening).area(), f'past_{tol}mm_fit_budget_mm2': intrusion})
+        flange = (whole.slice(.1) ^ opening).area(); flange_ok = abs(flange - (opening - inner).area()) < .1
+        if not flange_ok:
+            failures.append(f'flange ring area {flange:.2f} mm2, expected {(opening - inner).area():.2f}')
+        report.update(rounded_opening_clearance_pass=not any('opening' in f for f in failures), flange_pass=flange_ok,
+                      flange_area_mm2=flange, fit_tolerance_mm=tol, sections=sections)
+    else:   # no opening in the contract (a name plate, a plaque): not applicable, and the hand-over says so
+        report.update(rounded_opening_clearance_pass=None, flange_pass=None)
     # Every colour stands on the bed: its first-layer section covers its whole plan footprint.
     columns = {}
     for n, p in parts.items():

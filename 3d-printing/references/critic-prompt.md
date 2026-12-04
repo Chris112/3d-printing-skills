@@ -70,7 +70,7 @@ Reply with exactly these four parts, in this order:
 
 1. The sheet. Make one cell per blocking finding, putting that box's zoom, overlay and
    close-up side by side:
-   `bash ~/.claude/skills/3d-printing/scripts/run.sh contact_sheet.py {PACK}/sheet.png --cols 1 "1 top crown: kink=zoom_top.png,overlay_top.png,closeup_top.png" ...`
+   `python {SKILL}/scripts/run.py contact_sheet.py {PACK}/sheet.png --cols 1 "1 top crown: kink=zoom_top.png,overlay_top.png,closeup_top.png" ...`
    (use the full paths). Then give the sheet's path.
 2. The table, with blocking findings first. List at most 5 minor findings, merging
    repeats ("all six leaves: ..."):

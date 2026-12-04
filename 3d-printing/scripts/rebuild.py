@@ -1,6 +1,6 @@
 """Rebuild, slice and verify a multi-colour relief design from its source, and record the hand-over.
 
-    bash scripts/run.sh rebuild.py <design-dir> [--write-root] [--facets] [--from STEP] [--critique NN]
+    python scripts/run.py rebuild.py <design-dir> [--write-root] [--facets] [--from STEP] [--critique NN]
 
 The design supplies source/build.py (writes development/<name>_H2C_unsliced.3mf and
 validation/build.json) and source/contract.json (name, title, fit, reference art, witnesses, allowed
@@ -105,7 +105,8 @@ class Rebuild:
         sliced = load('sliced_intent.json'); gcode = load('gcode_witness.json'); relief = load('exported_relief_checks.json')
         slice_ = load('slice/slice_result.json')['sliced_plates'][0]
         assert sliced['file_sha256'] == sha(self.sliced), 'sliced_intent.json is for another file'
-        checks = {'fit_and_flange': sliced['rounded_opening_clearance_pass'] and sliced['flange_pass'],
+        checks = {'fit_and_flange': None if sliced['flange_pass'] is None else   # None: the contract has no opening (verify_intent.py)
+                                    sliced['rounded_opening_clearance_pass'] and sliced['flange_pass'],
                   'colours_reach_bed': all(v['plan_mm2'] - v['first_layer_mm2'] < .5 for v in sliced['colour_columns_reach_bed'].values()),
                   'exported_surface_health': load('exported_surface_health.json')['pass'], 'sliced_surface_health': load('sliced_surface_health.json')['pass'],
                   'relief_checks': {'pass': relief['pass'], 'grooves': len(relief['grooves']), 'colour_islands': len(relief['colour_islands']['islands']),

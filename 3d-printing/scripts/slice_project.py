@@ -1,9 +1,9 @@
 """Slice a Bambu project with Bambu Studio, keeping its embedded printer, filament and process
 settings and its layer pauses (no presets are reloaded, so the prime-tower setting survives).
 
-    bash scripts/run.sh slice_project.py project_unsliced.3mf out_H2C.3mf [--workdir DIR]
+    python scripts/run.py slice_project.py project_unsliced.3mf out_H2C.3mf [--workdir DIR]
 
-Calls bambu-studio.exe (BAMBU_STUDIO_CLI overrides its path). Keep the files on a local drive:
+Calls Bambu Studio's command line (found by tools.py; BAMBU_STUDIO_CLI overrides it). Keep the files on a local drive:
 network paths make the slicer slow and fragile. The slicer's stdout, result.json and the raw
 output stay in --workdir (default: <out folder>/validation/slice) whether it succeeds or fails.
 Fails when the slice reports a warning-free result is missing, has no G-code, or prints more
@@ -12,13 +12,12 @@ than one filament without prime-tower toolpaths.
 from pathlib import Path
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
 import zipfile
-
-CLI = Path(os.environ.get('BAMBU_STUDIO_CLI', r'C:\Program Files\Bambu Studio\bambu-studio.exe'))
+sys.path.insert(0, str(Path(__file__).parent))
+import tools
 
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -29,9 +28,10 @@ ap.add_argument('--timeout', type=int, default=1800, help='seconds')
 a = ap.parse_args()
 work = a.workdir or a.out.parent / 'validation' / 'slice'
 work.mkdir(parents=True, exist_ok=True)
-if not CLI.exists():
-    sys.exit(f'Bambu Studio not found: {CLI}. Install it (references/setup.md) or set BAMBU_STUDIO_CLI.')
-run = subprocess.run([str(CLI), '--slice', '0', '--debug', '2', '--outputdir', str(work.resolve()), '--export-3mf', a.out.name, str(a.source.resolve())],
+cli = tools.bambu_studio()
+if not cli:
+    sys.exit('Bambu Studio was not found. Install it (references/setup.md) or set BAMBU_STUDIO_CLI.')
+run = subprocess.run([*cli, '--slice', '0', '--debug', '2', '--outputdir', str(work.resolve()), '--export-3mf', a.out.name, str(a.source.resolve())],
                      cwd=work, capture_output=True, encoding='utf-8', errors='replace', timeout=a.timeout)
 (work / 'stdout.log').write_text(run.stdout + '\n' + run.stderr, encoding='utf-8')
 result = json.loads((work / 'result.json').read_text()) if (work / 'result.json').exists() else {}

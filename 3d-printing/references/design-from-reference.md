@@ -199,7 +199,7 @@ overlay in step 5 answers that exactly. Run it on a first rough build early.
 | Material in mm | `compare_reference.py ref.jpg part.stl --calib ... --box name=...` | red = in the reference only: thin red rims are rods too thin, red blobs are missing elements; blue = invented or displaced. Read it region by region at zoom; red over things that aren't part of the model (the switch plate) is expected |
 | Rod widths | `--line` across each rod type | reference run vs model run, in mm |
 | Hairline slots | `--slots 1.0` | long gaps under 1 mm print as cracks: move the rods to overlap or part (print-geometry.md); small V-tips are normal |
-| Relief in 3D | `bash scripts/blender.sh blender_closeups.py part.stl out top=x,y ...` at every area you changed | the overlay is flat. A web at one height read as a flat plate, a fill swept to the pocket's width read as a lump, a branch's start cap stood proud as a stub |
+| Relief in 3D | `python scripts/run.py --blender blender_closeups.py part.stl out top=x,y ...` at every area you changed | the overlay is flat. A web at one height read as a flat plate, a fill swept to the pocket's width read as a lump, a branch's start cap stood proud as a stub |
 | Curve character | the build's straightness report; signed curvature along each rod; `facets.py` | gentle runs, back-and-forth, faceting |
 
 Go down the inventory line by line against the overlay and the close-ups before
@@ -207,7 +207,7 @@ handing over, including the lines the user hasn't mentioned.
 
 ## 6. Hand over with the comparison
 
-First run the print-critique skill: a fresh critic compares the reference and the model,
+First run the critique (critique.md): a fresh critic compares the reference and the model,
 and you fix its blocking findings. Your own pass in step 5 doesn't replace it. Then send the render, the side-by-side and the overlay. List what still differs from the
 reference and why (kept on purpose, not attempted, or a print limit), and ask about
 those rather than leaving them for the user to find.

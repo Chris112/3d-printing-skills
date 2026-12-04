@@ -1,4 +1,4 @@
-"""Behavioral checks for facets.py; run with the skill's run.sh."""
+"""Behavioral checks for facets.py; run with the skill's run.py."""
 import subprocess
 import sys
 import tempfile
@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 import trimesh
 
-here = Path(__file__).parent
+here = Path(__file__).parent.parent
 
 
 def run(path):

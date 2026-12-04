@@ -6,7 +6,6 @@
 - Drawing in head units
 - Layering colours
 - Iterating with the user
-- Publishing characters
 
 ## Work from a reference, not memory
 
@@ -64,7 +63,7 @@ The **highest top wins** the visible colour. Typical tops on a plate whose top i
 
 Build each colour as its own closed solid standing on the bed (colour-relief-pipeline.md), so
 a light face has no dark head printed beneath it. Stacked prisms united into one painted mesh
-lose their interior filament allocation (painted-face-route.md); colour depth and backing:
+lose their interior filament allocation; colour depth and backing:
 [multicolour-and-pauses.md](multicolour-and-pauses.md#colour-depth-and-backing).
 
 - 0.2 mm steps make each colour change land on a layer.
@@ -81,8 +80,3 @@ lose their interior filament allocation (painted-face-route.md); colour depth an
   it.
 - A blank name plate is the same lid without the lettering. Build it from the same
   function with `name=None`.
-
-## Publishing characters
-
-Whether the user publishes licensed characters (Disney, Pokémon) is their call, recorded in
-local-setup.md (makerworld-upload.md, step 2). Anything for sale uses original art.

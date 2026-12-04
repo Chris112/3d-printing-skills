@@ -1,8 +1,8 @@
-"""Deterministic evidence pack for the print-critique skill: fixed pictures and measured checks of
+"""Deterministic evidence pack for the critique (references/critique.md): fixed pictures and measured checks of
 a print against its reference and its previous version. Size, position, change and print-limit
 questions are settled by numbers here, so the critic only judges appearance.
 
-  bash scripts/run.sh critique_pack.py OUT --model new.3mf --reference ref.png --calib cx,cy,sx,sy \\
+  python scripts/run.py critique_pack.py OUT --model new.3mf --reference ref.png --calib cx,cy,sx,sy \\
       --request request.txt --box top=x0,y0,x1,y1 [--box ...] [--previous old.3mf] [--rotate DEG] \\
       [--ref-empty empty_wall.png] [--ignore plate=x0,y0,x1,y1] [--critical opening=x0,y0,x1,y1] \\
       [--extra-reference crown=ref2.jpg]
@@ -29,7 +29,6 @@ Differences narrower than --tolerance (0.5 mm) or smaller than --min-area (1 mm2
 import argparse
 import json
 import math
-import os
 import re
 import shutil
 import subprocess
@@ -41,6 +40,8 @@ import trimesh
 from manifold3d import CrossSection, Manifold, Mesh64, OpType
 from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage
+
+import tools
 
 HERE = Path(__file__).parent
 WALL = np.array([226, 220, 208], float)
@@ -307,7 +308,7 @@ def main():
     ap.add_argument('--model', required=True)
     ap.add_argument('--reference', required=True)
     ap.add_argument('--calib', required=True, type=lambda s: floats(s, 4), help='cx,cy,sx,sy')
-    ap.add_argument('--request', required=True, help="text file: this design's request (see print-critique)")
+    ap.add_argument('--request', required=True, help="text file: this design's request (references/critique.md)")
     ap.add_argument('--box', action='append', required=True, type=lambda s: named(s, 4), help='name=x0,y0,x1,y1 mm')
     ap.add_argument('--previous', help='the version the user last accepted (STL or 3MF)')
     ap.add_argument('--rotate', type=float, default=0, help='degrees about Z, applied to model and previous')
@@ -434,13 +435,10 @@ def main():
         stl = out / '_closeup_model.stl'
         trimesh.util.concatenate([trimesh.Trimesh(v, f, process=False) for _, _, v, f, _ in model]).export(stl)
         views = [f'{n}={(b[0] + b[2]) / 2:.1f},{(b[1] + b[3]) / 2:.1f}' for n, b in boxes.items()]
-        # Blender is called directly, not through blender.sh: from Windows Python, `bash` can resolve to WSL's launcher
-        blender = os.environ.get('THREED_BLENDER') or shutil.which('blender') or next(
-            iter(sorted(map(str, Path('C:/Program Files/Blender Foundation').glob('Blender*/blender.exe')), reverse=True)), None)
-        if not blender:
-            raise SystemExit('Blender not found. Install it (references/setup.md), set THREED_BLENDER, or pass --no-closeups.')
-        subprocess.run([blender, '--background', '--factory-startup', '--python-exit-code', '1', '--python',
-                        str(HERE / 'blender_closeups.py'), '--', str(stl), str(out)] + views, check=True, capture_output=True)
+        command = tools.blender_command(HERE / 'blender_closeups.py', [stl, out] + views)
+        if not command:
+            raise SystemExit('Blender was not found. Install it (references/setup.md), set THREED_BLENDER, or pass --no-closeups.')
+        subprocess.run(command, check=True, capture_output=True)
         for n in boxes:
             (out / f'cu_{n}.png').replace(out / f'closeup_{n}.png')
         stl.unlink()
